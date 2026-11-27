@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsList from '../../components/NewsList.astro';
+import { loadNews } from '../../lib/content.mjs';
+
+const news = loadNews();
+const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+---
+<Base title="News" description="News and announcements from Arborview Capital.">
+  <div class="page-head wrap"><h1>News</h1></div>
+  <div class="wrap archive">
+    {years.length === 0 && <p class="muted">No posts yet.</p>}
+    {years.map((y) => (
+      <section aria-labelledby={`y${y}`} class="year">
+        <h2 id={`y${y}`}>{y}</h2>
+        <NewsList posts={news.filter((n) => n.date.startsWith(y))} />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page-head { padding-top: var(--space-8); padding-bottom: var(--space-5); }
+  .page-head h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); }
+  .archive { padding-bottom: var(--space-8); display: grid; gap: var(--space-7); }
+  .year h2 { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+</style>

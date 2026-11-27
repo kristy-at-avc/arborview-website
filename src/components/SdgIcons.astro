@@ -1,0 +1,36 @@
+---
+// Official UN SDG icons, inline SVG, 32px, in goal-number order.
+// Each has an accessible name and a tooltip on hover and focus.
+// Icons without a file in brand/sdg/ are skipped (the validator lists them).
+import { SDGS, sdgIconFile } from '../data/sdgs.mjs';
+import { brandSvg } from '../lib/images';
+interface Props { goals: number[]; }
+const goals = [...new Set(Astro.props.goals)]
+  .filter((n) => SDGS[n])
+  .sort((a, b) => a - b)
+  .map((n) => ({ n, name: `SDG ${n}: ${SDGS[n]}`, svg: brandSvg(sdgIconFile(n)) }))
+  .filter((g) => g.svg);
+---
+{goals.length > 0 && (
+  <ul class="sdgs" aria-label="UN Sustainable Development Goals">
+    {goals.map((g) => (
+      <li class="sdg" tabindex="0" role="img" aria-label={g.name}>
+        <span class="icon" aria-hidden="true" set:html={g.svg} />
+        <span class="tip" aria-hidden="true">{g.name}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .sdgs { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .sdg { position: relative; width: 32px; height: 32px; border-radius: 2px; }
+  .icon, .icon :global(svg) { display: block; width: 32px; height: 32px; }
+  .tip {
+    position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+    width: max-content; max-width: 220px; padding: var(--space-1) var(--space-2);
+    background: var(--color-ink); color: var(--color-surface); font-size: var(--text-xs); line-height: 1.35;
+    border-radius: var(--radius-sm); pointer-events: none; opacity: 0; transition: opacity 120ms ease-out; z-index: 5;
+  }
+  .sdg:hover .tip, .sdg:focus-visible .tip, .sdg:focus .tip { opacity: 1; }
+</style>

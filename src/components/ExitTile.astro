@@ -1,0 +1,19 @@
+---
+import CompanyLink from './CompanyLink.astro';
+interface Props { company: any; }
+const { company: c } = Astro.props;
+const tag = c.exit?.type === 'ipo' ? 'IPO' : 'Acquired';
+const detail = [c.exit?.acquirer, c.exit?.year].filter(Boolean).join(', ');
+---
+<li class="exit">
+  <CompanyLink company={c} sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw" />
+  <div class="caption">
+    <span class="tag tag-exit">{tag}</span>
+    {detail && <span class="small muted">{detail}</span>}
+  </div>
+</li>
+
+<style>
+  .exit { display: grid; gap: var(--space-2); }
+  .caption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+</style>

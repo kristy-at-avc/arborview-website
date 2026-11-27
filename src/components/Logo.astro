@@ -1,0 +1,22 @@
+---
+// The Arborview logo from brand/logo.svg; a text wordmark until the SVG arrives.
+import { brandSvg } from '../lib/images';
+interface Props { size?: 'header' | 'hero'; }
+const { size = 'header' } = Astro.props;
+const svg = brandSvg('brand/logo.svg');
+---
+{svg ? (
+  <span class:list={['logo', `logo-${size}`]} role="img" aria-label="Arborview Capital" set:html={svg} />
+) : (
+  <span class:list={['logo', 'wordmark', `logo-${size}`]}>Arborview Capital</span>
+)}
+
+<style>
+  .logo { display: inline-block; color: var(--color-ink); }
+  .logo :global(svg) { width: 100%; height: auto; }
+  .logo-header { width: 168px; }
+  .logo-hero { width: min(520px, 80vw); }
+  .wordmark { width: auto; font-family: var(--font-display); font-weight: var(--font-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .wordmark.logo-header { font-size: 1rem; }
+  .wordmark.logo-hero { font-size: clamp(1.75rem, 1rem + 4vw, 3.5rem); line-height: 1.1; }
+</style>

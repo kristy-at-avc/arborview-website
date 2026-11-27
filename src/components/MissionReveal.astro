@@ -1,0 +1,52 @@
+---
+// Letter-by-letter mission reveal. The sentence is real text for screen readers
+// and search (visually hidden span); the animated copy is aria-hidden.
+// Words are unbreakable units so lines never reflow mid-animation.
+// Plays once per session; reduced motion shows it settled.
+interface Props { text: string; }
+const { text } = Astro.props;
+const words = text.trim().split(/\s+/);
+let i = 0;
+const PER_LETTER = 300; // ms
+const TOTAL = 2000; // whole statement settled within this
+const letters = text.replace(/\s+/g, '').length;
+const stagger = Math.min(20, Math.max(4, (TOTAL - PER_LETTER) / Math.max(letters - 1, 1)));
+---
+<p class="mission" data-mission style={`--stagger:${stagger.toFixed(2)}ms;--dur:${PER_LETTER}ms`}>
+  <span class="sr-only">{text}</span>
+  <span class="mission-anim" aria-hidden="true">
+    {words.map((w, wi) => (
+      <>
+        <span class="w">{[...w].map((ch) => <span class="l" style={`--i:${i++}`}>{ch}</span>)}</span>{wi < words.length - 1 ? ' ' : ''}
+      </>
+    ))}
+  </span>
+</p>
+<script is:inline>
+  (function () {
+    var el = document.querySelector('[data-mission]');
+    if (!el) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var played = false;
+    try { played = sessionStorage.getItem('av-mission') === '1'; } catch (e) {}
+    if (reduce || played) return;
+    el.classList.add('is-animating');
+    try { sessionStorage.setItem('av-mission', '1'); } catch (e) {}
+  })();
+</script>
+
+<style>
+  .mission {
+    margin: 0 auto; max-width: 54ch; text-align: center; text-wrap: balance;
+    font-size: var(--text-xl); line-height: 1.4; font-weight: var(--font-weight-regular); color: var(--color-ink);
+  }
+  .w { display: inline-block; white-space: nowrap; }
+  .l { display: inline-block; }
+  .is-animating .l {
+    opacity: 0; transform: translateY(0.35em);
+    animation: rise var(--dur) cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i) * var(--stagger));
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .is-animating .l { animation: none; opacity: 1; transform: none; } }
+</style>

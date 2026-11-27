@@ -1,0 +1,82 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <form class="subscribe" data-subscribe novalidate>
+      <label for="subscribe-email" class="sub-label">Newsletter</label>
+      <div class="sub-row">
+        <input id="subscribe-email" class="input" type="email" name="email" autocomplete="email" required aria-describedby="subscribe-status" />
+        <button class="btn" type="submit">Subscribe</button>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="company_url" tabindex="-1" autocomplete="off" /></label></div>
+      <p id="subscribe-status" class="form-status small" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="footer-meta">
+      <a class="linkedin" href="https://www.linkedin.com/company/arborview-capital" target="_blank" rel="noopener" aria-label="Arborview Capital on LinkedIn (opens in a new tab)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+      <ul class="legal">
+        <li><a href="/terms">Terms and Conditions</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+      </ul>
+      <p class="small muted copyright">© {year} Arborview Capital LLC</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--color-line); background: var(--color-surface-alt); padding-block: var(--space-7); }
+  .footer-grid { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .footer-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  .subscribe { display: grid; gap: var(--space-2); max-width: 460px; position: relative; }
+  .sub-label { font-weight: var(--font-weight-medium); }
+  .sub-row { display: flex; gap: var(--space-2); }
+  .sub-row .input { flex: 1; min-width: 0; }
+  .form-status { margin: 0; min-height: 1.5em; }
+  .footer-meta { display: grid; gap: var(--space-3); justify-items: start; }
+  @media (min-width: 768px) { .footer-meta { justify-items: end; text-align: right; } }
+  .linkedin { display: inline-flex; padding: var(--space-2); margin: calc(var(--space-2) * -1); color: var(--color-ink); }
+  .linkedin:hover { color: var(--color-primary); }
+  .legal { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--text-sm); }
+  .copyright { margin: 0; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-subscribe]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const input = form.querySelector<HTMLInputElement>('input[name=email]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const say = (state: string, text: string) => { status.dataset.state = state; status.textContent = text; };
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); say('', ''); } });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        say('error', 'Enter a valid email address.');
+        input.focus();
+        return;
+      }
+      if (button.dataset.busy) return;
+      button.dataset.busy = '1';
+      say('', 'Subscribing…');
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email, company_url: (form.elements.namedItem('company_url') as HTMLInputElement).value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) { say('success', data.message || 'Check your email to confirm your subscription.'); form.reset(); }
+        else say('error', data.message || 'Subscription failed. Try again later.');
+      } catch {
+        say('error', 'Could not reach the server. Check your connection and try again.');
+      } finally {
+        delete button.dataset.busy;
+      }
+    });
+  }
+</script>

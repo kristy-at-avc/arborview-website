@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.env
+.env.*
+migration-source/
+*.log
+
+# Licensed font files: never in the public repo. Files here still publish from this computer.
+brand/fonts/*
+!brand/fonts/.gitkeep
+*.otf
+*.ttf
+*.woff
+*.woff2
+
+# Internal notes: stay on this computer only (the repo is public).
+OPEN-ITEMS.md
+MIGRATION-REPORT.md
+content/open-decisions.yaml
+
+# Local tool settings (contain paths on this computer)
+.claude/

@@ -1,0 +1,117 @@
+---
+// Inquiry form. Posts to /api/inquiry (worker/index.js), which emails info@.
+// Inline validation; inline confirmation; no page reload.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<form class="contact" data-contact novalidate>
+  <fieldset class="field role">
+    <legend>I am a</legend>
+    <div class="choices">
+      {['Founder', 'Investor', 'Other'].map((r, i) => (
+        <label class="choice"><input type="radio" name="role" value={r} required checked={i === 0} /> <span>{r}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="row">
+    <div class="field">
+      <label for="c-name">Name</label>
+      <input id="c-name" class="input" name="name" autocomplete="name" required maxlength="200" aria-describedby="c-name-err" />
+      <p id="c-name-err" class="field-error"></p>
+    </div>
+    <div class="field">
+      <label for="c-email">Email</label>
+      <input id="c-email" class="input" type="email" name="email" autocomplete="email" required maxlength="254" aria-describedby="c-email-err" />
+      <p id="c-email-err" class="field-error"></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="c-org">Organization</label>
+    <input id="c-org" class="input" name="organization" autocomplete="organization" maxlength="200" />
+  </div>
+  <div class="field">
+    <label for="c-msg">Message</label>
+    <textarea id="c-msg" class="input" name="message" required maxlength="5000" aria-describedby="c-msg-err"></textarea>
+    <p id="c-msg-err" class="field-error"></p>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-size="invisible"></div>}
+  <div class="actions">
+    <button class="btn" type="submit">Send</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<style>
+  .contact { display: grid; gap: var(--space-5); max-width: 720px; }
+  .row { display: grid; gap: var(--space-5); }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+  .choice { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--color-line); border-radius: var(--radius-sm); cursor: pointer; font-weight: var(--font-weight-regular); }
+  .choice:hover { border-color: var(--color-ink-muted); }
+  .choice:has(input:checked) { border-color: var(--color-ink); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .choice input { margin: 0; accent-color: var(--color-ink); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .form-status { margin: 0; }
+  .form-status:empty { display: none; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const fields = {
+      name: form.elements.namedItem('name') as HTMLInputElement,
+      email: form.elements.namedItem('email') as HTMLInputElement,
+      message: form.elements.namedItem('message') as HTMLTextAreaElement,
+    };
+    const rules: Record<string, (v: string) => string> = {
+      name: (v) => (v ? '' : 'Enter your name.'),
+      email: (v) => (!v ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter a valid email address, like name@example.com.'),
+      message: (v) => (v ? '' : 'Enter a message.'),
+    };
+    const setError = (key: keyof typeof fields, msg: string) => {
+      const el = fields[key];
+      const err = document.getElementById(`${el.id}-err`)!;
+      err.textContent = msg;
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    };
+    const check = (key: keyof typeof fields) => { const msg = rules[key](fields[key].value.trim()); setError(key, msg); return !msg; };
+    (Object.keys(fields) as (keyof typeof fields)[]).forEach((k) => {
+      fields[k].addEventListener('blur', () => { if (fields[k].value.trim()) check(k); });
+      fields[k].addEventListener('input', () => { if (fields[k].getAttribute('aria-invalid')) check(k); });
+    });
+    const say = (state: string, text: string) => { status.dataset.state = state; status.textContent = text; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const keys = Object.keys(fields) as (keyof typeof fields)[];
+      const bad = keys.filter((k) => !check(k));
+      if (bad.length) { say('error', ''); fields[bad[0]].focus(); return; }
+      if (button.dataset.busy) return;
+      button.dataset.busy = '1';
+      say('', 'Sending…');
+      const body = Object.fromEntries(new FormData(form) as any);
+      try {
+        const res = await fetch('/api/inquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          form.reset();
+          say('success', 'Thanks. Your message has been sent.');
+        } else if (data.field && data.field in fields) {
+          setError(data.field, data.message); say('error', ''); fields[data.field as keyof typeof fields].focus();
+        } else {
+          say('error', data.message || 'Your message was not sent. Try again later.');
+        }
+      } catch {
+        say('error', 'Your message was not sent: could not reach the server. Check your connection and try again.');
+      } finally {
+        delete button.dataset.busy;
+        (window as any).turnstile?.reset?.();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,116 @@
+---
+// About > Team: partners and principal in a photo grid; venture partners in a
+// smaller text-only row. Selecting a person opens their bio in a dialog
+// (native <dialog>: focus contained, Escape closes) and sets the URL hash.
+import { Image } from 'astro:assets';
+import { photo } from '../lib/images';
+import { md } from '../lib/content.mjs';
+interface Props { team: any[]; }
+const { team } = Astro.props;
+const grid = team.filter((p) => p.tier !== 'venture-partner');
+const row = team.filter((p) => p.tier === 'venture-partner');
+---
+<ul class="team-grid">
+  {grid.map((p) => {
+    const img = photo(p.photoPath);
+    return (
+      <li>
+        <button type="button" class="person" data-bio-open={p.slug} aria-haspopup="dialog">
+          <span class="ph">
+            {img ? <Image src={img} alt="" widths={[240, 400, 640]} sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw" loading="lazy" /> : <span class="ph-empty" aria-hidden="true"></span>}
+          </span>
+          <span class="name">{p.name}</span>
+          <span class="title">{p.title}</span>
+        </button>
+      </li>
+    );
+  })}
+</ul>
+
+{row.length > 0 && (
+  <ul class="team-row">
+    {row.map((p) => (
+      <li>
+        <button type="button" class="person-text" data-bio-open={p.slug} aria-haspopup="dialog">
+          <span class="name">{p.name}</span> <span class="title">{p.title}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+)}
+
+{team.map((p) => (
+  <dialog class="bio" id={p.slug} aria-labelledby={`${p.slug}-name`}>
+    <div class="bio-inner">
+      <div class="bio-head">
+        <div>
+          <h3 id={`${p.slug}-name`}>{p.name}</h3>
+          <p class="title">{p.title}</p>
+        </div>
+        <button type="button" class="close btn btn-secondary" data-bio-close>Close</button>
+      </div>
+      <div class="prose" set:html={md(p.bio)} />
+      {p.linkedin && <p><a href={p.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>}
+    </div>
+  </dialog>
+))}
+
+<style>
+  .team-grid { list-style: none; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .person, .person-text {
+    all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: var(--space-1); width: 100%; text-align: left;
+  }
+  .person:focus-visible, .person-text:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+  .ph { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-md); background: var(--color-surface-alt); margin-bottom: var(--space-2); }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .name { font-weight: var(--font-weight-bold); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.18em; transition: text-decoration-color 150ms; }
+  .person:hover .name, .person-text:hover .name { text-decoration-color: currentColor; }
+  .title { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  .team-row { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+  .person-text { display: inline; }
+  .person-text .name { font-weight: var(--font-weight-medium); }
+
+  .bio { width: min(680px, calc(100vw - 2 * var(--gutter))); max-height: calc(100svh - 2 * var(--space-6)); padding: 0; border: 0; border-radius: var(--radius-md); color: var(--color-ink); background: var(--color-surface); box-shadow: 0 20px 60px rgb(0 0 0 / 0.25); }
+  .bio::backdrop { background: rgb(14 16 14 / 0.55); }
+  .bio-inner { padding: var(--space-6); }
+  .bio-head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-4); margin-bottom: var(--space-5); }
+  .bio-head h3 { font-size: var(--text-xl); }
+  .bio-head .title { margin: var(--space-1) 0 0; }
+  .close { min-height: 40px; padding: 0 var(--space-4); }
+</style>
+
+<script>
+  const dialogs = new Map<string, HTMLDialogElement>();
+  document.querySelectorAll<HTMLDialogElement>('dialog.bio').forEach((d) => dialogs.set(d.id, d));
+  let opener: HTMLElement | null = null;
+
+  const open = (slug: string, fromHash = false) => {
+    const d = dialogs.get(slug);
+    if (!d || d.open) return;
+    opener = document.querySelector<HTMLElement>(`[data-bio-open="${slug}"]`);
+    d.showModal();
+    if (!fromHash) history.replaceState(null, '', `#${slug}`);
+  };
+  const clearHash = () => history.replaceState(null, '', location.pathname + location.search + '#team');
+
+  document.querySelectorAll<HTMLElement>('[data-bio-open]').forEach((b) =>
+    b.addEventListener('click', () => open(b.dataset.bioOpen!)),
+  );
+  dialogs.forEach((d) => {
+    d.querySelector('[data-bio-close]')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { clearHash(); opener?.focus({ preventScroll: true }); });
+  });
+
+  const fromHash = () => {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    if (dialogs.has(slug)) {
+      document.getElementById('team')?.scrollIntoView();
+      open(slug, true);
+    }
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>

@@ -1,0 +1,6 @@
+# Old URLs found in the current site's sitemap that need a hand-written redirect.
+# (Redirects for news posts and export pages are generated automatically.)
+- from: /impact-videos
+  to: /about#impact
+- from: /https/static1squarespacecom/static/56786e401c121003acaa029a/t/605b576e3dfe27312d6ed4d5/1616598932707/arborview2020impactreport
+  to: /reports/2020-impact-report.pdf

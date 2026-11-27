@@ -1,0 +1,100 @@
+---
+import Logo from './Logo.astro';
+import { loadFocusAreas } from '../lib/content.mjs';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  ...loadFocusAreas().map((f) => ({ href: `/${f.slug}`, label: f.name })),
+  { href: '/about', label: 'About' },
+];
+const isCurrent = (href: string) => (href === '/' ? current === '/' : current === href || current.startsWith(href + '/'));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="home-link" aria-label="Arborview Capital, home"><Logo size="header" /></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main" data-menu-panel>
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+        <li class="nav-cta"><a class="btn" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-surface); border-bottom: 1px solid var(--color-line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: var(--space-5); }
+  .home-link { display: inline-flex; align-items: center; text-decoration: none; padding: var(--space-2) 0; }
+  .nav ul { list-style: none; display: flex; align-items: center; gap: var(--space-5); }
+  .nav a:not(.btn) { text-decoration: none; padding: var(--space-2) 0; border-bottom: 2px solid transparent; font-weight: var(--font-weight-medium); }
+  .nav a:not(.btn):hover { border-bottom-color: var(--color-line); }
+  .nav a[aria-current='page'] { border-bottom-color: var(--color-ink); }
+  .nav-cta { margin-left: var(--space-2); }
+  .menu-btn { display: none; }
+
+  @media (max-width: 767.98px) {
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: 44px; padding: 0 var(--space-3);
+      background: var(--color-surface); border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm);
+      font-weight: var(--font-weight-medium); cursor: pointer;
+    }
+    .menu-icon { display: grid; gap: 4px; width: 18px; }
+    .menu-icon span { height: 2px; background: currentColor; transition: transform 150ms ease-out, opacity 150ms ease-out; }
+    .menu-btn[aria-expanded='true'] .menu-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-btn[aria-expanded='true'] .menu-icon span:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded='true'] .menu-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav {
+      display: none; position: fixed; inset: var(--header-h) 0 0 0;
+      background: var(--color-surface); overflow-y: auto; padding: var(--space-5) var(--gutter);
+      border-top: 1px solid var(--color-line);
+    }
+    .nav.open { display: block; }
+    .nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav li { border-bottom: 1px solid var(--color-line); }
+    .nav a:not(.btn) { display: block; padding: var(--space-4) 0; font-size: var(--text-lg); border-bottom: 0; }
+    .nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+    .nav-cta { margin: var(--space-5) 0 0; border-bottom: 0 !important; }
+    .nav-cta .btn { width: 100%; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+  if (btn && panel) {
+    const mq = window.matchMedia('(max-width: 767.98px)');
+    const focusables = () => [btn, ...panel.querySelectorAll<HTMLElement>('a, button')];
+    const setOpen = (open: boolean, returnFocus = true) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('.menu-label')!.textContent = open ? 'Close' : 'Menu';
+      panel.classList.toggle('open', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) panel.querySelector<HTMLElement>('a')?.focus();
+      else if (returnFocus) btn.focus();
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (!panel.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const list = focusables();
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    panel.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false, false); });
+    mq.addEventListener('change', () => { if (!mq.matches && panel.classList.contains('open')) setOpen(false, false); });
+  }
+</script>

@@ -1,0 +1,16 @@
+# Network organizations. Logos live in content/logos/network/<slug>.svg (or .png).
+
+- name: Impact Capital Managers
+  slug: impact-capital-managers
+  url: https://www.impactcapitalmanagers.com/
+  involvement: "Arborview is a founding member of this network of 150+ market-rate impact investors. Partner Carolyn Farley serves on its board, and Principal Kristy Shea co-chairs its Talent and Diversity Working Group."
+
+- name: ImpactAssets 50
+  slug: impactassets-50
+  url: https://impactassets.org/ia50/
+  involvement: "Named to the ImpactAssets 50 each year since 2017, now as an Emeritus Manager."
+
+- name: UN Sustainable Development Goals
+  slug: un-sdgs
+  url: https://sdgs.un.org/goals
+  involvement: "Every portfolio company is mapped to the goals it advances, and we report against them each year."

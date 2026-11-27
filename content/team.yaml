@@ -1,0 +1,90 @@
+# Team. Photos live in content/images/team/ (square, same background and crop).
+#   tier   partner | principal | venture-partner
+#          partners and principals show in the photo grid; venture partners in a
+#          smaller text-only row below it.
+#   order  position within the page, lowest first
+#   bio    full bio; a blank line starts a new paragraph
+
+- name: Karl Khoury
+  slug: karl-khoury
+  title: Co-Founder and Partner
+  tier: partner
+  order: 1
+  photo: karl-khoury.jpg
+  linkedin: https://www.linkedin.com/in/karl-khoury-3a7540/
+  bio: |
+    Karl is a Founder of Arborview Capital, co-heads the investment team and co-manages the operations of the firm. Prior to co-founding Arborview Capital, he had twelve years of experience identifying, consummating, and managing private equity investments with Columbia Capital, a sector-focused venture capital firm with over $2 billion under management. During that time, he invested in 13 companies with a primary focus on enterprise and communications software, security, and managed IT services. Prior to Columbia Capital, Karl worked at J.P. Morgan & Co. in New York and San Francisco where he specialized in corporate finance and capital markets for technology and communications clients.
+
+    Karl currently serves on the boards of directors of Alpen, Vital Farms, Soupergirl, and Kite Hill; is an observer to the board of TemperPack and Copper Cow Coffee; and previously served on the boards of Rachio (sold to Rain Bird Corporation), Soli (merged with 80 Acres), Drexel Metals (sold to Carlisle) and nine of the investments he managed at Columbia Capital.
+
+    Karl is a founding member of Impact Capital Managers, a network of 140+ market-rate impact investors. He also serves on the board of trustees of The Nature Conservancy’s Maryland/DC Chapter.
+
+    Karl received a BS in Finance from Lehigh University.
+
+- name: Joe Lipscomb
+  slug: joe-lipscomb
+  title: Co-Founder and Partner
+  tier: partner
+  order: 2
+  photo: joe-lipscomb.jpg
+  linkedin: https://www.linkedin.com/in/joseph-lipscomb-b188121/
+  bio: |
+    Joe is a Founder of Arborview Capital, co-heads the investment team and co-manages the operations of the firm. Prior to co-founding Arborview Capital, he spent nine years identifying, consummating, and managing private equity investments, first as a managing director at The Carlyle Group and then with the Global Environment Fund. He has a long track record of working closely with high quality management teams to build successful, leading companies in high growth sectors. Prior to that, Joe had a nine-year career at BT Alex Brown and First Boston, providing financing and advisory services to growth companies.
+
+    Joe currently serves on the boards of directors of Elephant Energy, Alpen, and Perch Energy and previously served as a board member of numerous companies, both private and public.
+
+    He also serves on the board at the Trust for Public Land and is a trustee of Kenyon College.
+
+    Joe received an undergraduate degree from Kenyon, an MA from the School of Advanced International Studies at Johns Hopkins University (SAIS), and an MBA from the Wharton School of the University of Pennsylvania.
+
+- name: Carolyn Farley
+  slug: carolyn-farley
+  title: Partner
+  tier: partner
+  order: 3
+  photo: carolyn-farley.jpg
+  linkedin: https://www.linkedin.com/in/carolyn-farley/
+  bio: |
+    Carolyn is a Partner of Arborview Capital, leads sourcing for new opportunities, and serves on the firm’s investment committee and as a board member for portfolio companies. Carolyn has over fifteen years of experience investing in and supporting entrepreneurs to build high-growth companies that provide measurable value to society and to the environment. After launching her career at Goldman Sachs, Carolyn spent time as an operator with an early-stage education company before returning to investing in a venture role, where she led five new investments and the firm’s first portfolio company exit. Prior to Arborview, she helped to build the Energy Access strategy and portfolio for the Omidyar Network, a family office that has deployed more than $2 billion into impact investments. 
+
+    Carolyn currently serves on the boards of directors of Copper Cow Coffee and Kite Hill and is an observer to the board of Perch Energy, Soupergirl, and Alpen.
+
+    She also serves on the board of [Impact Capital Managers](https://www.impactcapitalmanagers.com), a network of 140+ market-rate impact investors, and as a leader in [All Raise](https://www.allraise.org/), a movement supporting the success of female investors and founders.  
+
+    Carolyn graduated cum laude from Princeton University with a BA in History and thesis honors. She holds an MBA from Stanford University’s Graduate School of Business with a Certificate in Public Management and Social Innovation.
+
+- name: Joe Del Guercio
+  slug: joe-del-guercio
+  title: Partner
+  tier: partner
+  order: 4
+  photo: joe-del-guercio.jpg   # stopgap from the current site; replace with a matching headshot
+  linkedin: https://www.linkedin.com/in/joe-del-guercio-906238/
+  bio: "[Bio to come]"
+
+- name: Kristy Shea
+  slug: kristy-shea
+  title: Principal
+  tier: principal
+  order: 5
+  photo: kristy-shea.jpg
+  linkedin: https://www.linkedin.com/in/kristy-mckain/
+  bio: |
+    Kristy is a Principal at Arborview Capital, where she is responsible for sourcing and evaluating new investment opportunities while providing support to existing portfolio company founders and management teams.
+
+    Prior to joining Arborview, Kristy was an Investment Officer at MicroVest Capital Management. She led due diligence and investment proposals for private debt transactions in financial institutions that provide microfinance and small-medium enterprise lending services in low- and middle-income countries and oversaw the company’s social impact reporting framework for external communications. Kristy began her career in investment banking at Citi before pursuing a social impact fellowship in Bangalore, India. During the fellowship, she worked with Patamar Capital, a impact venture capital firm, where she supported existing portfolio companies and sourced new investment opportunities.
+
+    Kristy holds a Master’s degree in Environmental Management from Duke University Nicholas School of the Environment, where she specialized in energy systems and commercialization. As part of her master’s thesis, Kristy offered technology recommendations and cost-benefit analysis for microgrid development for flood-prone communities in Eastern North Carolina. She graduated cum laude from Virginia Tech with a BA in International Studies.
+
+- name: Roger Ballentine
+  slug: roger-ballentine
+  title: Venture Partner
+  tier: venture-partner
+  order: 6
+  linkedin: https://www.linkedin.com/in/rogerballentine/
+  bio: |
+    Roger is a Venture Partner of Arborview Capital and provides the firm with a broad network of industry contacts and extensive industry and regulatory policy expertise. Roger is also the President of Green Strategies Inc., where he provides management consulting services to corporate and financial sector clients on sustainability strategy; and the integration of energy and environmental policy considerations into business strategy.
+
+    Previously, Roger was a senior member of the White House staff, serving President Bill Clinton as Chairman of the White House Climate Change Task Force and Deputy Assistant to the President for Environmental Initiatives. Prior to that, he was a partner with Patton Boggs, LLP.  Roger was a founding board member of the American Council on Renewable Energy (ACORE) and was a long-serving advisory board member of the Department of Energy’s National Renewable Energy Laboratory.  He also serves as the Co-Chair of the Aspen Institute’s Clean Energy Forum and is a Trustee of the Nature Conservancy’s MD-DC chapter. 
+
+    Roger is a graduate of the University of Connecticut and a graduate of the Harvard Law School.

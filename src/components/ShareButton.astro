@@ -1,0 +1,60 @@
+---
+// Native share sheet where available; otherwise a small menu: Copy link, LinkedIn, Email.
+interface Props { title: string; url: string; }
+const { title, url } = Astro.props;
+const enc = encodeURIComponent;
+---
+<div class="share" data-share data-title={title} data-url={url}>
+  <button type="button" class="btn btn-secondary" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu" data-share-button>Share</button>
+  <ul id="share-menu" class="menu" hidden>
+    <li><button type="button" data-copy>Copy link</button></li>
+    <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a href={`mailto:?subject=${enc(title)}&body=${enc(url)}`}>Email</a></li>
+  </ul>
+  <span class="copied small" role="status" aria-live="polite"></span>
+</div>
+
+<style>
+  .share { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); }
+  .menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; list-style: none; min-width: 180px; padding: var(--space-1); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-sm); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+  .menu a, .menu button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: var(--space-2) var(--space-3); cursor: pointer; border-radius: 2px; }
+  .menu a:hover, .menu button:hover { background: var(--color-surface-alt); }
+  .menu a:focus-visible, .menu button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+  .copied:empty { display: none; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-share-button]')!;
+    const menu = root.querySelector<HTMLElement>('.menu')!;
+    const status = root.querySelector<HTMLElement>('.copied')!;
+    const { title = '', url = location.href } = root.dataset;
+    const items = () => [...menu.querySelectorAll<HTMLElement>('a, button')];
+    const setOpen = (open: boolean, focusFirst = false) => {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open && focusFirst) items()[0]?.focus();
+    };
+    btn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title, url }); } catch {}
+        return;
+      }
+      setOpen(menu.hidden, true);
+    });
+    root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); status.textContent = 'Link copied'; }
+      catch { status.textContent = 'Copy failed. Select the address bar to copy the link.'; }
+      setOpen(false); btn.focus();
+      setTimeout(() => (status.textContent = ''), 3000);
+    });
+    menu.addEventListener('keydown', (e) => {
+      const list = items(); const i = list.indexOf(document.activeElement as HTMLElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+    });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) setOpen(false); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) setOpen(false); });
+  });
+</script>

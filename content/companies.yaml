@@ -1,0 +1,143 @@
+# Portfolio companies. See README-EDITING.md for how to add, exit or change one.
+#
+# Fields
+#   name, slug           slug is lowercase-with-dashes and names the company's files:
+#                          content/logos/companies/<slug>-color.svg
+#                          content/logos/companies/<slug>-white.svg
+#                          content/images/companies/<slug>.jpg   (photo, 1600px+ wide, no text or logos)
+#   focus                climate | family-infrastructure (a slug from content/focus-areas)
+#   status               active | exited
+#   exit                 exited companies only: type (acquired | ipo), acquirer and year optional
+#   description          one line
+#   description_reviewed set to true once Kristy has approved the one-liner
+#   website              full URL
+#   themes               theme slugs from the focus area (climate: conserve, mitigate, adapt)
+#   sdgs                 UN goal numbers, e.g. [7, 13]; leave out until confirmed
+
+- name: Alpen
+  slug: alpen
+  focus: climate
+  status: active
+  description: High-efficiency windows, doors and insulated glass.
+  description_reviewed: false
+  website: https://thinkalpen.com/
+  themes: [mitigate]
+
+- name: Copper Cow Coffee
+  slug: copper-cow-coffee
+  focus: climate
+  status: active
+  description: Ethically sourced Vietnamese coffee.
+  description_reviewed: false
+  website: https://coppercowcoffee.com/
+  themes: [conserve]
+
+- name: Elephant Energy
+  slug: elephant-energy
+  focus: climate
+  status: active
+  description: Home electrification and heat pump installation.
+  description_reviewed: false
+  website: https://www.elephantenergy.com/
+  themes: [mitigate]
+
+- name: Envocore
+  slug: envocore
+  focus: climate
+  status: active
+  description: Building retrofit, utility program and distributed energy services.
+  description_reviewed: false
+  website: https://envocore.com/
+  themes: [mitigate]
+
+- name: Good Culture
+  slug: good-culture
+  focus: climate
+  status: active
+  description: "Cultured dairy: cottage cheese, sour cream and cream cheese."
+  description_reviewed: false
+  website: https://goodculture.com/
+  themes: []   # [?] cultured dairy fits no theme cleanly; Kristy to decide
+
+- name: Kite Hill
+  slug: kite-hill
+  focus: climate
+  status: active
+  description: Plant-based dairy.
+  description_reviewed: false
+  website: https://www.kite-hill.com/
+  themes: [conserve]
+
+- name: Pakal Technologies
+  slug: pakal-technologies
+  focus: climate
+  status: active
+  description: Next-generation power semiconductors.
+  description_reviewed: false
+  website: https://pakal-tech.com/
+  themes: [mitigate]
+
+- name: Perch Energy
+  slug: perch-energy
+  focus: climate
+  status: active
+  description: Community solar access for households and businesses.
+  description_reviewed: false
+  website: https://www.perchenergy.com/
+  themes: [adapt]
+
+- name: Soli Organic
+  slug: soli-organic
+  focus: climate
+  status: active
+  description: USDA organic culinary herbs and leafy greens.
+  description_reviewed: false
+  website: https://www.soliorganic.com/
+  themes: [adapt]
+
+- name: Soupergirl
+  slug: soupergirl
+  focus: climate
+  status: active
+  description: Plant-based soups and fresh-cut vegetables.
+  description_reviewed: false
+  website: https://soupergirl.com/
+  themes: [conserve]
+
+- name: TemperPack
+  slug: temperpack
+  focus: climate
+  status: active
+  description: Recyclable thermal packaging for the cold chain.
+  description_reviewed: false
+  website: https://www.temperpack.com/
+  themes: [mitigate]
+
+# Exited
+
+- name: Vital Farms
+  slug: vital-farms
+  focus: climate
+  status: exited
+  exit: { type: ipo, year: 2020 }
+  website: https://vitalfarms.com/
+
+- name: Rachio
+  slug: rachio
+  focus: climate
+  status: exited
+  exit: { type: acquired, acquirer: Rain Bird, year: 2025 }
+  website: https://rachio.com/
+
+- name: Drexel Metals
+  slug: drexel-metals
+  focus: climate
+  status: exited
+  exit: { type: acquired, acquirer: Carlisle, year: 2017 }
+  website: https://www.drexmet.com/
+
+- name: Energy Solutions / Water Savers
+  slug: energy-solutions-water-savers
+  focus: climate
+  status: exited
+  exit: { type: acquired }

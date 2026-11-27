@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="Page not found.">
+  <div class="wrap nf">
+    <h1>Page not found</h1>
+    <p>The page may have moved when the site was rebuilt.</p>
+    <div class="link-row">
+      <a class="btn" href="/">Home</a>
+      <a class="btn btn-secondary" href="/news">News</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nf { padding-block: var(--space-9); }
+  h1 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+</style>

@@ -1,0 +1,32 @@
+{
+  "name": "arborview-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/prebuild.mjs && astro dev",
+    "check": "node scripts/prebuild.mjs",
+    "build": "node scripts/prebuild.mjs && astro build && node scripts/scan-dist.mjs",
+    "preview": "wrangler dev",
+    "migrate": "node scripts/migrate-squarespace.mjs",
+    "publish:test": "node scripts/publish.mjs test",
+    "publish:production": "node scripts/publish.mjs production"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.3.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "sharp": "^0.35.5",
+    "turndown": "^7.2.5",
+    "wrangler": "^4.169.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261127.1": true,
+    "sharp@0.35.5": true
+  }
+}

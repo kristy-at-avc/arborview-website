@@ -1,0 +1,16 @@
+﻿scope,focus,label,value,unit,year,featured
+portfolio,climate,CO2e avoided,1.2B,lbs,2025,true
+portfolio,climate,Community solar beneficiaries,180K,people,2025,true
+portfolio,climate,Water saved,26.6B,gallons,2025,true
+portfolio,climate,Single-use plastic diverted from landfills,32.3M,lbs,2025,true
+portfolio,climate,Nutritious plant-based meals,932K,servings,2025,true
+portfolio,climate,Chemical fertilizer avoided,41.4,metric tons,2025,true
+alpen,climate,Energy saved,287M,kBtu,2025,true
+copper-cow-coffee,climate,Chemical fertilizer avoided,56,metric tons,2025,true
+kite-hill,climate,Water saved,252M,gallons,2025,true
+kite-hill,climate,CO2 avoided,20M,lbs,2025,false
+perch-energy,climate,CO2 avoided,3B,lbs,2025,true
+soupergirl,climate,CO2 avoided,4.5M,lbs,2025,true
+soupergirl,climate,Servings sold,1M,servings,2025,false
+temperpack,climate,Single-use plastic diverted,34M,lbs,2025,true
+temperpack,climate,CO2 avoided,106M,lbs,2025,false

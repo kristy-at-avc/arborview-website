@@ -1,0 +1,30 @@
+---
+interface Props { posts: any[]; headingLevel?: 'h3' | 'h4'; }
+const { posts, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<ul class="news-list">
+  {posts.map((p) => (
+    <li>
+      <time datetime={p.date}>{fmt.format(new Date(p.date + 'T00:00:00Z'))}</time>
+      <H class="t"><a href={`/news/${p.slug}`}>{p.title}</a></H>
+      {p.summary && <p class="s">{p.summary}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .news-list { list-style: none; display: grid; }
+  li { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
+  li:last-child { border-bottom: 1px solid var(--color-line); }
+  time { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .t { font-size: var(--text-lg); }
+  .t a { text-decoration: none; }
+  .t a:hover { text-decoration: underline; }
+  .s { margin: 0; color: var(--color-ink-muted); max-width: 72ch; }
+  @media (min-width: 768px) {
+    li { grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-5); }
+    time { grid-row: span 2; padding-top: 0.2em; }
+  }
+</style>

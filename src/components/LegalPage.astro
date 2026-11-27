@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { md } from '../lib/content.mjs';
+interface Props { page: any; fallbackTitle: string; }
+const { page, fallbackTitle } = Astro.props;
+const title = page?.title ?? fallbackTitle;
+---
+<Base title={title} description={`${title} for arborviewcapital.com.`}>
+  <article class="wrap legal">
+    <h1>{title}</h1>
+    {page?.updated && <p class="muted small">Last updated {page.updated}</p>}
+    <div class="prose" set:html={md(page?.body ?? `[${fallbackTitle} to come]`)} />
+  </article>
+</Base>
+
+<style>
+  .legal { padding-block: var(--space-8); }
+  h1 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+</style>

@@ -1,0 +1,4 @@
+# Bracketed placeholders Kristy has approved to ship on the live site.
+# Copy the exact text including brackets, e.g. "[to be decided]".
+# Anything bracketed that is not listed here blocks a production deploy.
+approved: []

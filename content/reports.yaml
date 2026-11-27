@@ -1,0 +1,20 @@
+# Impact reports, shown newest first on About > Impact. PDFs live in public/reports/.
+
+method_post: how-we-measure-manage-impact   # slug of the news post in content/news
+
+reports:
+  - year: 2024
+    title: 2024 Impact Report
+    file: 2024-impact-report.pdf
+  - year: 2022
+    title: 2022 Impact Report
+    file: 2022-impact-report.pdf
+  - year: 2020
+    title: 2020 Impact Report
+    file: 2020-impact-report.pdf
+  - year: 2018
+    title: 2018 Impact Report
+    file: 2018-impact-report.pdf
+  - year: 2017
+    title: 2017 Impact Report
+    file: 2017-impact-report.pdf

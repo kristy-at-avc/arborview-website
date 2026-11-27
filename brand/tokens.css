@@ -1,0 +1,71 @@
+/*
+  Arborview brand tokens.
+  [brand tokens to come] These are temporary neutral stand-ins. When the brand
+  colors and web fonts arrive, replace the values below (and add @font-face
+  rules for files in brand/fonts/), then delete the bracketed line above.
+  Every color and font on the site comes from this file.
+*/
+
+:root {
+  /* Surfaces stay neutral. */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3f3f1;
+  --color-line: #d9d9d4;
+  --color-ink: #1b1c1a;
+  --color-ink-muted: #565853;
+
+  /* Color is reserved for the primary action, the Acquired/IPO tag and focus-area accents. */
+  --color-primary: #24443a;
+  --color-primary-hover: #183229;
+  --color-on-primary: #ffffff;
+  --color-tag: #24443a;
+  --color-on-tag: #ffffff;
+  --color-accent-climate: #2e6b4e;
+  --color-accent-family-infrastructure: #6a5330;
+
+  /* State */
+  --color-error: #a3261b;
+  --color-success: #24443a;
+  --color-focus: #1b5fc1;
+
+  /* Photo state on portfolio tiles */
+  --color-scrim: rgb(14 16 14 / 0.62);
+
+  /* Type. The brand face is Neue Helvetica. The firm's Monotype license is desktop-only,
+     so no font file is served: the site asks for Helvetica Neue by name, which visitors who
+     have it installed (most Macs and iPhones) see, and everyone else gets Helvetica or Arial.
+     With a Monotype web font license, put the files in brand/fonts/ (kept out of git, still
+     published) and add @font-face rules here. */
+  --font-sans: "Neue Helvetica Pro", "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 650;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-figure: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
+  --leading-tight: 1.2;
+  --leading-body: 1.55;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --page-max: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 72px;
+}

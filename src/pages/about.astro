@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import NetworkRow from '../components/NetworkRow.astro';
+import NewsList from '../components/NewsList.astro';
+import { loadFirm, loadTeam, loadNetwork, loadReports, loadNews, archiveOnly, md } from '../lib/content.mjs';
+
+const firm = loadFirm();
+const team = loadTeam();
+const network = loadNetwork();
+const { method_post, reports } = loadReports();
+const news = loadNews();
+const methodPost = news.find((n) => n.slug === method_post);
+const recent = news.filter((n) => !archiveOnly(n)).slice(0, 4);
+const liveReports = reports.filter((r) => r.exists);
+---
+<Base title="About" description={firm.site_description}>
+  <div class="page-head wrap"><h1>About</h1></div>
+
+  <section class="section" id="firm" aria-labelledby="firm-h">
+    <div class="wrap">
+      <h2 id="firm-h">Firm</h2>
+      <div class="prose" set:html={md(firm.summary)} />
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <h2 id="team-h">Team</h2>
+      <TeamGrid team={team} />
+    </div>
+  </section>
+
+  <section class="section" id="impact" aria-labelledby="impact-h">
+    <div class="wrap">
+      <h2 id="impact-h">Impact</h2>
+      <div class="prose" set:html={md(firm.impact)} />
+      {methodPost && <p class="method"><a class="text-link" href={`/news/${methodPost.slug}`}>How we measure + manage impact</a></p>}
+      {liveReports.length > 0 && (
+        <>
+          <h3 class="reports-h">Reports</h3>
+          <ul class="reports">
+            {liveReports.map((r) => (
+              <li><a href={`/reports/${r.file}`}>{r.title} <span class="small muted">(PDF)</span></a></li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+
+  {network.length > 0 && (
+    <section class="section" id="network" aria-labelledby="network-h">
+      <div class="wrap">
+        <h2 id="network-h">Network</h2>
+        <NetworkRow network={network} />
+      </div>
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section class="section" id="news" aria-labelledby="news-h">
+      <div class="wrap">
+        <h2 id="news-h">News</h2>
+        <NewsList posts={recent} />
+        <p class="more"><a class="text-link" href="/news">All news</a></p>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .page-head { padding-top: var(--space-8); padding-bottom: var(--space-2); }
+  .page-head h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); }
+  .method { margin: var(--space-5) 0 0; }
+  .reports-h { margin: var(--space-6) 0 var(--space-3); }
+  .reports { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .reports a { display: inline-block; padding: var(--space-1) 0; font-weight: var(--font-weight-medium); }
+  .more { margin: var(--space-5) 0 0; }
+</style>

@@ -1,0 +1,44 @@
+---
+// Focus-area portfolio card: logo tile (the link), one line, theme tags,
+// SDG icons and at most one featured metric with its year.
+import CompanyLink from './CompanyLink.astro';
+import SdgIcons from './SdgIcons.astro';
+interface Props { company: any; themes: { slug: string; name: string }[]; metric?: any; }
+const { company: c, themes, metric } = Astro.props;
+const themeNames = c.themes.map((t: string) => themes.find((x) => x.slug === t)?.name).filter(Boolean);
+---
+<article class="card">
+  <CompanyLink company={c} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+  <div class="body">
+    <h3>{c.name}</h3>
+    {c.description && <p class="desc">{c.description}</p>}
+    {metric && (
+      <p class="metric">
+        <span class="figure">{metric.value} {metric.unit}</span>
+        <span class="label">{metric.label}, {metric.year}</span>
+      </p>
+    )}
+    {(themeNames.length > 0 || c.sdgs.length > 0) && (
+      <div class="meta">
+        {themeNames.length > 0 && (
+          <ul class="themes" aria-label="Themes">
+            {themeNames.map((t: string) => <li class="tag tag-theme">{t}</li>)}
+          </ul>
+        )}
+        <SdgIcons goals={c.sdgs} />
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .card { display: grid; gap: var(--space-4); align-content: start; }
+  .body { display: grid; gap: var(--space-2); }
+  h3 { font-size: var(--text-lg); }
+  .desc { margin: 0; color: var(--color-ink-muted); }
+  .metric { margin: var(--space-1) 0 0; display: grid; }
+  .figure { font-weight: var(--font-weight-bold); font-size: var(--text-lg); }
+  .label { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); }
+  .themes { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+</style>

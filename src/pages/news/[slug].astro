@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { loadNews, md } from '../../lib/content.mjs';
+
+export function getStaticPaths() {
+  return loadNews().map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const url = new URL(`/news/${post.slug}`, Astro.site).toString();
+const date = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(post.date + 'T00:00:00Z'));
+let sourceHost = '';
+try { if (post.source_url) sourceHost = new URL(post.source_url).hostname.replace(/^www\./, ''); } catch {}
+---
+<Base title={post.title} description={post.summary} type="article">
+  <article class="wrap post">
+    <header class="post-head">
+      <p class="crumb small"><a href="/news">News</a></p>
+      <h1>{post.title}</h1>
+      <p class="meta muted"><time datetime={post.date}>{date}</time>{post.author && <> · {post.author}</>}</p>
+    </header>
+    <div class="prose" set:html={md(post.body)} />
+    <footer class="post-foot">
+      {post.source_url && (
+        <p class="source">Source: <a href={post.source_url} target="_blank" rel="noopener">{sourceHost || post.source_url}<span class="sr-only"> (opens in a new tab)</span></a></p>
+      )}
+      <ShareButton title={post.title} url={url} />
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post { padding-block: var(--space-8); }
+  .post-head { max-width: 68ch; margin-bottom: var(--space-6); }
+  .crumb { margin-bottom: var(--space-3); }
+  .post-head h1 { font-size: var(--text-2xl); }
+  .meta { margin: var(--space-3) 0 0; }
+  .post-foot { max-width: 68ch; margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--color-line); display: grid; gap: var(--space-4); justify-items: start; }
+  .source { margin: 0; }
+</style>

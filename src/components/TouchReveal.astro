@@ -1,0 +1,24 @@
+---
+// Touch support for anything marked data-reveal (portfolio tiles, network logos):
+// the first tap shows the hover state, the second tap follows the link.
+// Tapping elsewhere clears it. Mouse and keyboard are unaffected.
+---
+<script>
+  let lastPointer = 'mouse';
+  document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; }, true);
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest<HTMLElement>('[data-reveal]');
+    document.querySelectorAll<HTMLElement>('[data-reveal].is-revealed').forEach((el) => {
+      if (el !== target) el.classList.remove('is-revealed');
+    });
+    if (!target || lastPointer !== 'touch') return;
+    if (!target.classList.contains('is-revealed')) {
+      e.preventDefault();
+      target.classList.add('is-revealed');
+    }
+  });
+  document.addEventListener('focusout', (e) => {
+    const el = (e.target as HTMLElement).closest?.('[data-reveal]');
+    if (el && lastPointer !== 'touch') el.classList.remove('is-revealed');
+  });
+</script>
