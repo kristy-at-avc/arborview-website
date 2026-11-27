@@ -35,8 +35,11 @@
      so no font file is served: the site asks for Helvetica Neue by name, which visitors who
      have it installed (most Macs and iPhones) see, and everyone else gets Helvetica or Arial.
      With a Monotype web font license, put the files in brand/fonts/ (kept out of git, still
-     published) and add @font-face rules here. */
-  --font-sans: "Neue Helvetica Pro", "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+     published) and add @font-face rules here.
+     Don't add "Neue Helvetica Pro" or "Helvetica Neue LT Pro": on the firm's computers those
+     names resolve to the licensed Condensed/Compressed Light desktop faces, so staff would
+     see a different site from everyone else. */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-weight-regular: 400;
   --font-weight-medium: 500;

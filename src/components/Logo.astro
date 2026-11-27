@@ -18,5 +18,6 @@ const svg = brandSvg('brand/logo.svg');
   .logo-hero { width: min(520px, 80vw); }
   .wordmark { width: auto; font-family: var(--font-display); font-weight: var(--font-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
   .wordmark.logo-header { font-size: 1rem; }
-  .wordmark.logo-hero { font-size: clamp(1.75rem, 1rem + 4vw, 3.5rem); line-height: 1.1; }
+  /* Scales with the screen so the one-line wordmark fits down to 320px wide in any fallback font. */
+  .wordmark.logo-hero { font-size: clamp(1.25rem, 7.2vw, 3.5rem); line-height: 1.1; }
 </style>
