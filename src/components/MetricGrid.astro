@@ -8,16 +8,16 @@ const { metrics } = Astro.props;
       <span class="figure">{m.value}</span>
       <span class="unit">{m.unit}</span>
       <span class="label">{m.label}</span>
-      <span class="year">{m.year}</span>
+      <span class="year tag tag-year">{m.year}</span>
     </li>
   ))}
 </ul>
 
 <style>
-  .metrics { list-style: none; display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
-  li { display: grid; align-content: start; border-top: 2px solid var(--color-ink); padding-top: var(--space-3); }
-  .figure { font-family: var(--font-display); font-size: var(--text-figure); font-weight: var(--font-weight-bold); line-height: 1; letter-spacing: -0.01em; }
+  .metrics { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  li { position: relative; display: grid; align-content: start; border: 1px solid var(--color-outline-green); border-radius: var(--radius-md); padding: 56px 28px 28px; background: transparent; }
+  .figure { font-family: var(--font-display); font-size: var(--text-figure); font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
   .unit { font-weight: var(--font-weight-medium); margin-top: var(--space-1); }
-  .label { color: var(--color-ink-muted); margin-top: var(--space-1); }
-  .year { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .label { color: var(--color-ink-muted); margin-top: 12px; text-wrap: pretty; }
+  .year { position: absolute; right: 8px; top: 8px; background: var(--color-highlight-green); color: var(--color-primary); border: 0; }
 </style>

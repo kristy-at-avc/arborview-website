@@ -1,0 +1,41 @@
+---
+interface Props { items: string[]; paragraph?: boolean; emphasis?: string[]; }
+const { items, paragraph = false } = Astro.props;
+const emphasis = Astro.props.emphasis ?? ['trusted partner and first call', 'real time and attention', 'we focus on what drives value', 'patient capital', 'bought, not sold'];
+const paragraphText = items.join(' ').replace(/(\S+)\s+(\S+)\s+(\S+)$/, '$1\u00a0$2\u00a0$3');
+const segments = paragraphText.split(new RegExp(`((?:${emphasis.map(text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})[.,:;!?]?)`, 'g'));
+
+---
+{paragraph ? <p class="approach-paragraph">{segments.map((text) => emphasis.includes(text.replace(/[.,:;!?]$/, '')) ? <strong>{text}</strong> : text)}</p> : <ul class="approach-list">
+  {items.map((item) => <li>{item}</li>)}
+</ul>}
+<style>
+  @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/source-serif-4-regular.ttf') format('truetype'); }
+  @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/source-serif-4-semibold.ttf') format('truetype'); }
+  .approach-paragraph strong { font-weight: 400; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, white); padding: 0.07em 0.24em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .approach-list { list-style: none; margin: 0; padding: 0; }
+  .approach-paragraph { margin: 0; max-width: 78ch; }
+  li, .approach-paragraph { position: relative; padding: 12px 0; font-family: inherit; font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); font-weight: 400; line-height: 1.5; text-align: left; text-wrap: pretty; }
+  .approach-paragraph { margin-inline: auto; text-align: left; text-wrap: balance; font-family: 'Source Serif 4', Georgia, serif; max-width: 74ch; font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem); line-height: 1.7; }
+</style>
+
+<script>
+  // Center the visible lines, including the space left by balanced wrapping.
+  const paragraph = document.querySelector<HTMLElement>('.approach-paragraph');
+  if (paragraph) {
+    const centerLines = () => {
+      const bounds = paragraph.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      const rects = Array.from(range.getClientRects()).filter(rect => rect.width > 0);
+      if (!rects.length) return;
+      const left = Math.min(...rects.map(rect => rect.left));
+      const right = Math.max(...rects.map(rect => rect.right));
+      paragraph.style.translate = `${(bounds.width - (right - left)) / 2}px 0`;
+    };
+    const observer = new ResizeObserver(centerLines);
+    observer.observe(paragraph);
+    document.fonts.ready.then(centerLines);
+    window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+  }
+</script>

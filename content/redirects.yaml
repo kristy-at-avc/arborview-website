@@ -74,9 +74,9 @@
 - from: /founder-quotes
   to: /
 - from: /contact-1
-  to: /#contact
+  to: /about#contact
 - from: /contact
-  to: /#contact
+  to: /about#contact
 - from: /impact-report-2020
   to: /about#impact
 - from: /new-page-1

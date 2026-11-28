@@ -5,7 +5,7 @@ name: Climate
 slug: climate
 previous_slugs: []
 order: 1
-description: "Arborview's climate thesis, investment criteria, portfolio and impact: growth equity for companies that conserve, mitigate and adapt."
+description: "Arborview's climate thesis, investment criteria and impact: growth equity for companies that conserve, mitigate and adapt."
 
 themes:
   - name: Conserve
@@ -36,10 +36,10 @@ themes:
       - Water and flood resilience infrastructure
 
 approach:
-  - "Early growth companies with durable customer demand, EBITDA positive or with a near-term path."
-  - "$10–50M in revenue at entry."
-  - "Investments of $5–20M per company; we lead, co-invest or invest alone, with a board seat."
-  - "Capital efficient, with room to expand margins."
-  - "Management teams whose values match ours."
+  - "We back early-growth companies with durable customer demand that are EBITDA positive or have a near-term path to profitability."
+  - "Companies typically have $10–50M in revenue at entry."
+  - "With investments of $5–20M per company, we lead, co-invest or invest alone, taking a board seat."
+  - "We look for capital-efficient businesses with room to expand margins."
+  - "Our management partners share our values."
 ---
 Sustainability now drives customer demand and margin, not just cost. For nearly two decades we have backed established companies proving it, in three areas:

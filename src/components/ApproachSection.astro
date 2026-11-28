@@ -1,0 +1,15 @@
+---
+import ApproachList from './ApproachList.astro';
+interface Props { items: string[]; paragraph?: boolean; emphasis?: string[]; }
+const { items, paragraph = false, emphasis } = Astro.props;
+---
+<section class:list={["approach-section", { "approach-paragraph-section": paragraph }]} id="approach" aria-labelledby="approach-h">
+  <div class="wrap">
+    <h2 id="approach-h" class="sr-only">Approach</h2>
+    <ApproachList items={items} paragraph={paragraph} emphasis={emphasis} />
+  </div>
+</section>
+<style>
+  .approach-section { background: var(--color-surface); color: var(--color-ink); padding-block: clamp(56px, 7vw, 96px); }
+  .approach-paragraph-section { padding-block: clamp(104px, 13vw, 184px); }
+</style>

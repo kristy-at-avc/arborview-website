@@ -1,9 +1,9 @@
 ---
-name: Family Infrastructure
+name: Infrastructure
 slug: family-infrastructure
 previous_slugs: []
 order: 2
-description: "Arborview's Family Infrastructure thesis: growth equity for companies that make the systems families rely on more accessible, affordable and effective."
+description: "Arborview's Infrastructure thesis: growth equity for companies that make the systems families rely on more accessible, affordable and effective."
 
 # Themes are to be decided. Add them in the same shape as climate.md.
 themes: []

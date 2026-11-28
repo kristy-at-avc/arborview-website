@@ -13,7 +13,7 @@ This repository is public. `OPEN-ITEMS.md`, `MIGRATION-REPORT.md` and `content/o
 
 | | |
 |---|---|
-| `npm install` | install dependencies (Node 22 or later) |
+| `npm install` | install dependencies (Node 24; run `nvm use` first) |
 | `npm run dev` | local dev server at http://localhost:4321 (forms don't work here) |
 | `npm run check` | validate content, write OPEN-ITEMS.md and `public/_redirects` |
 | `npm run build` | check, then build into `dist/` and scan it |

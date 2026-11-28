@@ -25,10 +25,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     </div>
   </div>
   <div class="field">
-    <label for="c-org">Organization</label>
-    <input id="c-org" class="input" name="organization" autocomplete="organization" maxlength="200" />
-  </div>
-  <div class="field">
     <label for="c-msg">Message</label>
     <textarea id="c-msg" class="input" name="message" required maxlength="5000" aria-describedby="c-msg-err"></textarea>
     <p id="c-msg-err" class="field-error"></p>
@@ -43,16 +39,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <style>
-  .contact { display: grid; gap: var(--space-5); max-width: 720px; }
-  .row { display: grid; gap: var(--space-5); }
+  .contact { display: grid; gap: var(--space-4); max-width: 640px; }
+  .row { display: grid; gap: var(--space-4); }
+  .input { border-color: var(--color-outline-green); }
+  textarea.input { min-height: 112px; }
+  .field-error { margin: 0; }
   @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .choices { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
-  .choice { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--color-line); border-radius: var(--radius-sm); cursor: pointer; font-weight: var(--font-weight-regular); }
+  .choice { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--color-outline-green); border-radius: var(--radius-sm); cursor: pointer; font-weight: var(--font-weight-regular); }
   .choice:hover { border-color: var(--color-ink-muted); }
-  .choice:has(input:checked) { border-color: var(--color-ink); }
+  .choice:has(input:checked) { background: var(--color-highlight-green); border-color: transparent; color: var(--color-primary); }
   .choice:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-  .choice input { margin: 0; accent-color: var(--color-ink); }
+  .choice input { margin: 0; accent-color: var(--color-primary); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
   .form-status { margin: 0; }
   .form-status:empty { display: none; }

@@ -23,3 +23,7 @@ content/open-decisions.yaml
 
 # Local tool settings (contain paths on this computer)
 .claude/
+
+# Source Serif 4 is open source (SIL OFL) and must travel with the site.
+!public/fonts/source-serif-4-regular.ttf
+!public/fonts/source-serif-4-semibold.ttf

@@ -118,15 +118,17 @@ export function loadPage(name) {
 // ---------- Companies and metrics ----------
 
 const PHOTO_EXT = ['jpg', 'jpeg', 'png', 'webp'];
+const LOGO_EXT = ['svg', 'png', 'webp', 'jpg', 'jpeg'];
 
 export function companyAssets(slug) {
   const logo = (v) => {
-    const rel = `logos/companies/${slug}-${v}.svg`;
-    return exists(contentPath(rel)) ? rel : null;
+    const ext = LOGO_EXT.find((e) => exists(contentPath('logos', 'companies', `${slug}-${v}.${e}`)));
+    return ext ? `logos/companies/${slug}-${v}.${ext}` : null;
   };
   const photoExt = PHOTO_EXT.find((e) => exists(contentPath('images', 'companies', `${slug}.${e}`)));
   return {
     logoColor: logo('color'),
+    logoMark: logo('mark'),
     logoWhite: logo('white'),
     photo: photoExt ? `images/companies/${slug}.${photoExt}` : null,
   };

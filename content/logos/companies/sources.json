@@ -1,0 +1,354 @@
+{
+  "researchedOn": "2026-11-27",
+  "scope": "The 15 entries in content/companies.yaml; current company artwork preferred, historical identity preserved for the combined exited company.",
+  "summary": {
+    "selected": 14,
+    "vector": 9,
+    "raster": 5,
+    "needsOriginal": 1
+  },
+  "method": "Official header/footer artwork and public media libraries first; exact SVG extraction instead of tracing; native raster files without upscaling. Visual inspection of downloaded assets and source-identity checks. Investor sources used only where the company site was unavailable.",
+  "rights": "Source provenance only; not a representation that a general logo license or separate company approval was obtained.",
+  "companies": [
+    {
+      "name": "Alpen",
+      "slug": "alpen",
+      "status": "selected",
+      "file": "alpen-color.svg",
+      "sourcePage": "https://www.thinkalpen.com/",
+      "sourceAsset": "https://cdn.prod.website-files.com/66961e38f03bf826f8ff981e/66964d6db412994aefe28303_Alpen%20Logo%20HORIZONTAL%201050x1050%201.svg",
+      "sourceType": "official-company",
+      "notes": "Official header SVG. Blue mountain and gray wordmark; avoid older Clear Performance or High Performance Products lockups.",
+      "changes": [],
+      "sha256": "f13c9367cb152615ec4baabae8d13d95a0bba48927a009e003e3c1c6211636e0",
+      "format": "svg",
+      "width": 261,
+      "height": 42,
+      "transparent": true,
+      "bytes": 2178
+    },
+    {
+      "name": "Copper Cow Coffee",
+      "slug": "copper-cow-coffee",
+      "status": "selected",
+      "file": "copper-cow-coffee-color.svg",
+      "sourcePage": "https://coppercowcoffee.com/",
+      "sourceAsset": "https://coppercowcoffee.com/",
+      "sourceType": "official-company",
+      "notes": "Official inline mobile-header SVG, identified by the green-horizontal-logo comment. Current rounded green wordmark. The 2024 brand refresh supersedes many older logo results. Wide aspect ratio; official stacked PNG saved as a compact-grid alternative.",
+      "changes": [],
+      "sha256": "73386d412d2c650d7ed77f2371659232cf5f457d54994bd2a5d0af9a6a0e6ae9",
+      "format": "svg",
+      "width": 439,
+      "height": 35,
+      "transparent": true,
+      "bytes": 7856,
+      "presentationAsset": "copper-cow-coffee-mark.svg"
+    },
+    {
+      "name": "Elephant Energy",
+      "slug": "elephant-energy",
+      "status": "selected",
+      "file": "elephant-energy-color.svg",
+      "sourcePage": "https://www.elephantenergy.com/",
+      "sourceAsset": "https://cdn.craft.cloud/019ba3e4-ea20-73f5-aeab-fe1ac5a91670/assets/logos/EE_Logo_HorizontalStacked_BV.svg",
+      "sourceType": "official-company",
+      "notes": "Official violet header SVG. Correct US home-electrification business; exclude Blue Elephant Energy and the similarly named nonprofit.",
+      "changes": [],
+      "sha256": "633f57a7d7feed090445b027688fbd1dd9faf541dc27c6a4455ab2b8fe5c150f",
+      "format": "svg",
+      "width": 936,
+      "height": 196,
+      "transparent": true,
+      "bytes": 4425
+    },
+    {
+      "name": "Envocore",
+      "slug": "envocore",
+      "status": "selected",
+      "file": "envocore-color.png",
+      "sourcePage": "https://envocore.com/",
+      "sourceAsset": "https://envocore.com/wp-content/uploads/2020/12/envocore-1.png",
+      "sourceType": "official-company",
+      "notes": "Transparent full-color original from official WordPress media library. 746 × 208: sufficient for the existing grid, but a clean vector without legacy division names would be an upgrade. Rejected the LinkedIn promotional banner and white-on-transparent variant.",
+      "changes": [],
+      "sha256": "a9c97bc162b204af0279c3479aea160405d009c3c1ace641821f6bb6c05480f6",
+      "format": "png",
+      "width": 746,
+      "height": 208,
+      "transparent": true,
+      "bytes": 6281,
+      "presentationAsset": "envocore-mark.svg"
+    },
+    {
+      "name": "Good Culture",
+      "slug": "good-culture",
+      "status": "selected",
+      "file": "good-culture-color.svg",
+      "sourcePage": "https://goodculture.com/",
+      "sourceAsset": "https://goodculture.com/wp-content/uploads/2025/01/good-culture-logo.svg",
+      "sourceType": "official-company",
+      "notes": "Official blue vector from the company media library. Paired white SVG is referenced by the current website header.",
+      "changes": [],
+      "sha256": "7e4bb606e37d4bcc96bee3a4605cab0558130a3b91d0257e4737a68d95f30657",
+      "format": "svg",
+      "width": 418,
+      "height": 198,
+      "transparent": true,
+      "bytes": 8560
+    },
+    {
+      "name": "Kite Hill",
+      "slug": "kite-hill",
+      "status": "selected",
+      "file": "kite-hill-color.png",
+      "sourcePage": "https://kite-hill.com/",
+      "sourceAsset": "https://kite-hill.com/cdn/shop/files/KH_Logo_Updated_Complete_V1_-_Crop.png?v=1760053447",
+      "sourceType": "official-company",
+      "notes": "Official full-resolution transparent header PNG, including the Dairy Free badge. Downloaded without Shopify width reduction. The generic Logo_svg.svg on the page belongs to a retailer, not Kite Hill.",
+      "changes": [],
+      "sha256": "90f71556d1e8da9df1803e183a4615c9705eb9458bc25b38ee2aea04e1950003",
+      "format": "png",
+      "width": 1080,
+      "height": 380,
+      "transparent": true,
+      "bytes": 34389,
+      "presentationAsset": "kite-hill-mark.svg"
+    },
+    {
+      "name": "Pakal Technologies",
+      "slug": "pakal-technologies",
+      "status": "selected",
+      "file": "pakal-technologies-color.svg",
+      "sourcePage": "https://pakal-tech.com/",
+      "sourceAsset": "https://framerusercontent.com/images/GcoFOaWtp9pnyKCxPCZE7c0tS8.svg",
+      "sourceType": "official-company",
+      "notes": "Official navy footer wordmark, reading Pakal Tech. White header SVG retained separately. Rejected the square favicon as a grid substitute.",
+      "changes": [
+        "Added matching viewBox 0 0 545 96 for responsive scaling. Paths and colors unchanged."
+      ],
+      "sha256": "8ab582db5c2af1ac1b277ccbfed49eb10cb8ebaa83314d044b324a0938fc4cd9",
+      "format": "svg",
+      "width": 545,
+      "height": 96,
+      "transparent": true,
+      "bytes": 3387
+    },
+    {
+      "name": "Perch Energy",
+      "slug": "perch-energy",
+      "status": "selected",
+      "file": "perch-energy-color.svg",
+      "sourcePage": "https://www.perchenergy.com/",
+      "sourceAsset": "https://www.perchenergy.com/_next/static/chunks/4942-a94dee4c48d586e6.js",
+      "sourceType": "official-company",
+      "notes": "Exact embedded SVG extracted from the official site JavaScript component with class icon-logo-default-light. Green/blue leaf and dark wordmark; scalable original path geometry, no redraw.",
+      "changes": [],
+      "sha256": "4aad62ce3ea7cc58444955df96d6f76120f416b73a9b6f642b44b7e5e0ef085c",
+      "format": "svg",
+      "width": 138,
+      "height": 46,
+      "transparent": true,
+      "bytes": 7876
+    },
+    {
+      "name": "Soli Organic",
+      "slug": "soli-organic",
+      "status": "selected",
+      "file": "soli-organic-color.jpg",
+      "sourcePage": "https://xpvwaterpartners.com/companies",
+      "sourceAsset": "https://xpvwaterpartners.com/wp-content/uploads/2016/12/SO_soli-logo_v1_color-2.jpg",
+      "sourceType": "investor",
+      "notes": "Full-resolution color original from investor XPV: 2501 × 2292. White background, not transparent. Restored original filename from the small cropped web derivative. Soli website failed DNS during retrieval. This is an investor-hosted historical brand asset, not a current company-hosted brand kit. On hover its white rectangular background remains visible; retain the original artwork.",
+      "changes": [],
+      "sha256": "5c34ca73d2b0c708b393dd0da8ec7e21417eedd3f5a921fb5fc1af0b4206dc16",
+      "format": "jpeg",
+      "width": 2501,
+      "height": 2292,
+      "transparent": false,
+      "bytes": 412134,
+      "presentationAsset": "soli-organic-mark.svg"
+    },
+    {
+      "name": "Soupergirl",
+      "slug": "soupergirl",
+      "status": "selected",
+      "file": "soupergirl-color.png",
+      "sourcePage": "https://thesoupergirl.com/",
+      "sourceAsset": "https://thesoupergirl.com/cdn/shop/files/Soupergirl-TypeOnlt_R.png?v=1779200717",
+      "sourceType": "official-company",
+      "notes": "Current official orange script wordmark, transparent 1200 × 308 PNG. soupergirl.com redirects to thesoupergirl.com. Avoid older illustrated-character logos when matching the current identity.",
+      "changes": [],
+      "sha256": "26c40d5333884a42bf9994cf96b75d8e16b98ff18df609ee1f2367db3df0f69d",
+      "format": "png",
+      "width": 1200,
+      "height": 308,
+      "transparent": true,
+      "bytes": 23128,
+      "presentationAsset": "soupergirl-mark.svg"
+    },
+    {
+      "name": "TemperPack",
+      "slug": "temperpack",
+      "status": "selected",
+      "file": "temperpack-color.svg",
+      "sourcePage": "https://www.temperpack.com/",
+      "sourceAsset": "https://www.temperpack.com/",
+      "sourceType": "official-company",
+      "notes": "Exact inline SVG from the official header link labeled TemperPack - Home. Multicolor folded symbol with black wordmark; no tracing or recoloring.",
+      "changes": [],
+      "sha256": "de4c6e02b2581bd46ae9bdaadc66df37834910789cec747d9386ce36d2cea1db",
+      "format": "svg",
+      "width": 140,
+      "height": 36,
+      "transparent": true,
+      "bytes": 5023
+    },
+    {
+      "name": "Vital Farms",
+      "slug": "vital-farms",
+      "status": "selected",
+      "file": "vital-farms-color.svg",
+      "sourcePage": "https://vitalfarms.com/",
+      "sourceAsset": "https://vitalfarms.com/wp-content/uploads/2026/05/vf-logo.svg",
+      "sourceType": "official-company",
+      "notes": "Official red circular badge in SVG, used as the current website custom-logo. Native proportions preserved.",
+      "changes": [],
+      "sha256": "906cb32856e738fac3c4d5a106539302f1cf533c10e1e3825b0da8a0b4de74b8",
+      "format": "svg",
+      "width": 180,
+      "height": 181,
+      "transparent": true,
+      "bytes": 16841,
+      "presentationAsset": "vital-farms-mark.svg"
+    },
+    {
+      "name": "Rachio",
+      "slug": "rachio",
+      "status": "selected",
+      "file": "rachio-color.svg",
+      "sourcePage": "https://rachio.com/",
+      "sourceAsset": "https://rachio.com/",
+      "sourceType": "official-company",
+      "notes": "Exact inline header SVG with title Rachio Logo. Current multicolor woven mark and dark wordmark. Removed fixed inline height so SVG scales using its existing viewBox.",
+      "changes": [
+        "Removed website-specific inline height:35px. Paths, colors and viewBox unchanged."
+      ],
+      "sha256": "2d3ae42597cbd49004bddde27eb68e18ee9ebc46530ae566c48831f85a8ab3a8",
+      "format": "svg",
+      "width": 200,
+      "height": 52,
+      "transparent": true,
+      "bytes": 4040
+    },
+    {
+      "name": "Drexel Metals",
+      "slug": "drexel-metals",
+      "status": "selected",
+      "file": "drexel-metals-color.png",
+      "sourcePage": "https://www.drexmet.com/",
+      "sourceAsset": "https://www.drexmet.com/wp-content/themes/drexmet/images/DrexelMetalsCarlisleLogo_RGB.png",
+      "sourceType": "official-company",
+      "notes": "Official transparent 1801 × 418 header PNG. Includes A Carlisle Company; appropriate for the acquired company entry. Schema logo URL resolves to byte-identical artwork.",
+      "changes": [],
+      "sha256": "c1c6e7a57cc4ce6b0ac1106533a0ded5fddab00f3ef967dbf87bad054b2d9b40",
+      "format": "png",
+      "width": 1801,
+      "height": 418,
+      "transparent": true,
+      "bytes": 49411,
+      "presentationAsset": "drexel-metals-mark.svg"
+    },
+    {
+      "name": "Energy Solutions / Water Savers",
+      "slug": "energy-solutions-water-savers",
+      "status": "needs-original",
+      "file": null,
+      "sourcePage": "https://www.arborviewcapital.com/portfolio",
+      "notes": "Keep text fallback. Identity verified as historical LRI Energy Solutions / Water Savers, not a different Energy Solutions or Water Savers company. Official separate signatures are preserved as references. Arborview portfolio combined image is only 328 × 144; the 2017 impact report combined image is 279 × 117. Request the original combined vector lockup or an approved larger transparent PNG.",
+      "referenceFiles": [
+        "../../../research/portfolio-logos/lri-energy-solutions.png",
+        "../../../research/portfolio-logos/water-savers.png",
+        "../../../research/portfolio-logos/energy-solutions-water-savers-reference.webp"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "file": "../../../research/portfolio-logos/copper-cow-coffee-stacked.png",
+      "sourceAsset": "https://coppercowcoffee.com/cdn/shop/files/newlogo-1black.png?v=1717603570",
+      "notes": "Official compact stacked mark, 400 × 445; transparent PNG, not a vector."
+    },
+    {
+      "file": "../../../research/portfolio-logos/pakal-technologies-white.svg",
+      "sourceAsset": "https://framerusercontent.com/images/x2Vb2QyebwW7iDLhxWZUymckI.svg",
+      "notes": "Official white header mark for dark backgrounds."
+    },
+    {
+      "file": "../../../research/portfolio-logos/lri-energy-solutions.png",
+      "sourceAsset": "https://envocore.com/wp-content/uploads/2018/07/LRI-Energy-SolutionsSig.png",
+      "notes": "Official 461 × 105 signature image includes Envocore division endorsement. Usable source reference, not the original combined LRI / Water Savers lockup."
+    },
+    {
+      "file": "../../../research/portfolio-logos/water-savers.png",
+      "sourceAsset": "https://envocore.com/wp-content/uploads/2018/07/water-saversSig.png",
+      "notes": "Official 461 × 133 signature image includes Envocore division endorsement. Usable source reference, not the combined lockup."
+    },
+    {
+      "file": "../../../research/portfolio-logos/energy-solutions-water-savers-reference.webp",
+      "sourceAsset": "https://images.squarespace-cdn.com/content/v1/56786e401c121003acaa029a/1626370607669-8EHLOSS08W8ADCRUGXIK/Screen+Shot+2021-07-15+at+10.36.33+AM.png",
+      "notes": "Exact combined historic lockup used by Arborview. Server returned WebP despite PNG URL. Only 328 × 144, visibly soft; not selected for the high-quality grid."
+    },
+    {
+      "file": "../../../research/portfolio-logos/soli-organic-monochrome.jpg",
+      "sourceAsset": "https://www.middlelandcapital.com/wp-content/uploads/2022/09/SoliOrganic-big.jpg",
+      "notes": "Investor-hosted monochrome alternative, 1240 × 746 with substantial baked-in white padding. Full-color XPV original preferred."
+    }
+  ],
+  "followUp": [
+    {
+      "company": "Soli Organic",
+      "issue": "Project lists active; XPV reports a merger with 80 Acres Farms in August 2025. Portfolio status was not changed as part of logo sourcing. Confirm separately with Arborview.",
+      "source": "https://xpvwaterpartners.com/companies"
+    },
+    {
+      "company": "Energy Solutions / Water Savers",
+      "issue": "Obtain original combined vector artwork; do not replace this historic investment with the current Envocore logo."
+    }
+  ],
+  "presentation": {
+    "updatedOn": "2026-11-27",
+    "request": "Remove extraneous logo captions and render all portfolio marks and grid borders in the website green.",
+    "colorToken": "--color-primary",
+    "color": "#24443a",
+    "method": "CSS alpha masks preserve original artwork and apply the live site color token. Presentation-specific SVGs use clipping and masks; raster sources are embedded without tracing or resampling.",
+    "generator": "scripts/prepare-portfolio-marks.mjs",
+    "changes": {
+      "envocore": "Removed separator and legacy division list. Kept the entire diamond symbol.",
+      "drexel-metals": "Removed Roofing Systems + Custom Fabrication and A Carlisle Company. Retained the arrow symbol, scaled to the wordmark height.",
+      "kite-hill": "Used the user-supplied clean JPEG without Dairy Free badge. Its white paper is made transparent by an SVG filter; cropped only surrounding padding.",
+      "soli-organic": "Use supplied transparent PNG with SVG viewport trimming uneven empty margins.",
+      "vital-farms": "Omitted the eight small EST. 2007 caption paths. Preserved white lettering as negative space.",
+      "copper-cow-coffee": "User explicitly requested the cow figure. Use the supplied cow-and-wordmark lockup, clipping only its transparent canvas.",
+      "soupergirl": "Trim transparent margins in an SVG viewport for consistent visible width and centering."
+    },
+    "userProvidedSources": [
+      {
+        "file": "soli-organic-mark.png",
+        "originalName": "soli.png",
+        "receivedOn": "2026-11-27"
+      },
+      {
+        "file": "../../../research/portfolio-logos/user-supplied/kite-hill.jpg",
+        "originalName": "kite hill.jpg",
+        "receivedOn": "2026-11-27"
+      },
+      {
+        "file": "../../../research/portfolio-logos/user-supplied/copper-cow-coffee.png",
+        "originalName": "CCC_Logo_Cow_W.png",
+        "receivedOn": "2026-11-27"
+      }
+    ],
+    "sizing": "Shared 160px maximum width, responsive to 76% of tile interior; 80px height cap balances stacked and round marks. Symmetric tile padding centers marks independently of status labels."
+  }
+}

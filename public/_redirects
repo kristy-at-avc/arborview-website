@@ -19,8 +19,8 @@
 /people/ /about#team 301
 /impact /about#impact 301
 /impact/ /about#impact 301
-/contact /#contact 301
-/contact/ /#contact 301
+/contact /about#contact 301
+/contact/ /about#contact 301
 /termsconditions /terms 301
 /termsconditions/ /terms 301
 /home / 301
@@ -277,8 +277,8 @@
 /portfolio-retired/ /climate 301
 /founder-quotes / 301
 /founder-quotes/ / 301
-/contact-1 /#contact 301
-/contact-1/ /#contact 301
+/contact-1 /about#contact 301
+/contact-1/ /about#contact 301
 /impact-report-2020 /about#impact 301
 /impact-report-2020/ /about#impact 301
 /new-page-1 / 301
@@ -319,5 +319,7 @@
 /s/Arborview_Impact-Report-2024-bn5p.pdf/ /reports/2024-impact-report.pdf 301
 /s/Arborview-2022-Impact-Report /reports/2022-impact-report.pdf 301
 /s/Arborview-2022-Impact-Report/ /reports/2022-impact-report.pdf 301
-/news/tag/* /news 301
-/news/category/* /news 301
+/news /about#news 301
+/news/ /about#news 301
+/news/tag/* /about#news 301
+/news/category/* /about#news 301
