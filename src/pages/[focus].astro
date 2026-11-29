@@ -1,84 +1,35 @@
 ---
-// One template for every focus area (Climate, Family Infrastructure, …).
-// Display names and slugs come from content/focus-areas/*.md.
-// A section with no content is left out.
 import Base from '../layouts/Base.astro';
-import CompanyCard from '../components/CompanyCard.astro';
-import ExitTile from '../components/ExitTile.astro';
+import ApproachSection from '../components/ApproachSection.astro';
 import MetricGrid from '../components/MetricGrid.astro';
-import { loadFocusAreas, loadCompanies, loadMetrics, loadFirm, md } from '../lib/content.mjs';
-
+import { loadFocusAreas, loadMetrics, loadFirm, md } from '../lib/content.mjs';
 export function getStaticPaths() {
-  return loadFocusAreas().map((f) => ({ params: { focus: f.slug }, props: { area: f } }));
+  return loadFocusAreas().filter((f) => f.published !== false).map((f) => ({ params: { focus: f.slug }, props: { area: f } }));
 }
-
 const { area } = Astro.props;
 const firm = loadFirm();
-const byName = (a: any, b: any) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
-const companies = loadCompanies().filter((c) => c.focus === area.slug);
-const active = companies.filter((c) => c.status === 'active').sort(byName);
-const exited = companies.filter((c) => c.status === 'exited').sort(byName);
-const metrics = loadMetrics().filter((m) => m.focus === area.slug && m.year && m.value);
-const totals = metrics.filter((m) => m.scope === 'portfolio' && m.featured);
-const featuredFor = (slug: string) => metrics.find((m) => m.scope === slug && m.featured);
-const thesisHtml = area.thesis ? md(area.thesis) : '';
-const hasThesis = Boolean(thesisHtml || area.themes.length);
-const accent = `var(--color-accent-${area.slug}, var(--color-ink))`;
+const totals = loadMetrics().filter((m) => m.focus === area.slug && m.year && m.value && m.scope === 'portfolio' && m.featured);
 ---
 <Base title={area.name} description={area.description}>
-  <div class="page-head wrap" style={`--accent:${accent}`}>
-    <h1>{area.name}</h1>
-  </div>
-
-  {hasThesis && (
-    <section class="section" id="thesis" aria-labelledby="thesis-h" style={`--accent:${accent}`}>
-      <div class="wrap">
-        <h2 id="thesis-h">Thesis</h2>
-        {thesisHtml && <div class="prose" set:html={thesisHtml} />}
-        {area.themes.length > 0 && (
-          <ul class="themes">
-            {area.themes.map((t: any) => (
-              <li>
-                <h3>{t.name}</h3>
-                {t.purpose && <p>{t.purpose}</p>}
-                {t.subsectors?.length > 0 && <ul class="subsectors">{t.subsectors.map((s: string) => <li>{s}</li>)}</ul>}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
-  )}
-
+  <div class="interior-page">
+  <section class="page-hero wrap" aria-labelledby="focus-h">
+    <h1 id="focus-h">{area.name}</h1>
+    {area.thesis && <div class="hero-copy" set:html={md(area.thesis)} />}
+    {area.themes.length > 0 && (
+      <ul class="themes">
+        {area.themes.map((t: any) => (
+          <li>
+            <h2>{t.name}</h2>
+            {t.purpose && <p>{t.purpose}</p>}
+            {t.subsectors?.length > 0 && <ul class="subsectors">{t.subsectors.map((s: string) => <li><span>{s}</span></li>)}</ul>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
   {area.approach.length > 0 && (
-    <section class="section" id="approach" aria-labelledby="approach-h">
-      <div class="wrap">
-        <h2 id="approach-h">Approach</h2>
-        <ul class="bullets">{area.approach.map((a: string) => <li>{a}</li>)}</ul>
-      </div>
-    </section>
+    <ApproachSection items={area.approach} paragraph={area.slug === "climate"} emphasis={["durable customer demand", "$10–50M in revenue", "$5–20M per company", "room to expand margins", "management partners"]} />
   )}
-
-  {active.length > 0 && (
-    <section class="section" id="portfolio" aria-labelledby="portfolio-h">
-      <div class="wrap">
-        <h2 id="portfolio-h">Portfolio</h2>
-        <ul class="cards">
-          {active.map((c) => <li><CompanyCard company={c} themes={area.themes} metric={featuredFor(c.slug)} /></li>)}
-        </ul>
-      </div>
-    </section>
-  )}
-
-  {exited.length > 0 && (
-    <section class="section" id="exited" aria-labelledby="exited-h">
-      <div class="wrap">
-        <h2 id="exited-h">Exited</h2>
-        <ul class="exits">{exited.map((c) => <ExitTile company={c} />)}</ul>
-      </div>
-    </section>
-  )}
-
   {totals.length > 0 && (
     <section class="section" id="impact" aria-labelledby="impact-h">
       <div class="wrap">
@@ -89,24 +40,22 @@ const accent = `var(--color-accent-${area.slug}, var(--color-ink))`;
       </div>
     </section>
   )}
+  </div>
 </Base>
-
 <style>
-  .page-head { padding-top: var(--space-8); padding-bottom: var(--space-2); }
-  .page-head h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); }
-  .page-head h1::after { content: ''; display: block; width: 48px; height: 4px; margin-top: var(--space-4); background: var(--accent); }
-  .themes { list-style: none; display: grid; gap: var(--space-6); margin-top: var(--space-7); }
-  @media (min-width: 900px) { .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
-  .themes > li { border-top: 3px solid var(--accent); padding-top: var(--space-4); }
-  .themes h3 { font-size: var(--text-xl); margin-bottom: var(--space-2); }
-  .themes p { margin-bottom: var(--space-3); }
-  .subsectors { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .subsectors li { font-size: var(--text-sm); color: var(--color-ink-muted); border: 1px solid var(--color-line); border-radius: var(--radius-sm); padding: 2px var(--space-2); }
-  .cards { list-style: none; display: grid; gap: var(--space-7) var(--space-5); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .exits { list-style: none; display: grid; gap: var(--space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 768px) { .exits { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .themes { list-style: none; display: grid; gap: 0; margin-top: 48px; padding: 1px 0 0 1px; }
+  .themes > li { border: 1px solid var(--color-outline-green); border-radius: 0; margin: -1px 0 0 -1px; padding: 28px; background: transparent; }
+  .themes h2 { margin-bottom: 12px; }
+  .themes p { color: var(--color-ink-muted); margin-bottom: 24px; }
+  .subsectors { list-style: none; display: grid; gap: 8px; }
+  .subsectors span { display: block; width: 100%; border: 0; background: var(--color-highlight-green); color: var(--color-primary); border-radius: 4px; padding: 5px 9px; font-size: 0.8125rem; line-height: 1.4; text-wrap: pretty; }
+  @media (min-width: 900px) { .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .themes p { min-height: 3.1em; } }
+  .themes > li:first-child { border-radius: 12px 12px 0 0; }
+  .themes > li:last-child { border-radius: 0 0 12px 12px; }
+  @media (min-width: 900px) {
+    .themes > li:first-child { border-radius: 12px 0 0 12px; }
+    .themes > li:last-child { border-radius: 0 12px 12px 0; }
+  }
   .basis { margin: var(--space-6) 0 0; }
   .more { margin: var(--space-4) 0 0; }
 </style>

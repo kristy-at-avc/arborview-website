@@ -89,8 +89,8 @@ export function validate() {
       if (!c.sdgs.length) add('Companies', where, 'SDG goal numbers not set (no SDG icons shown).');
       if (!c.themes.length) add('Companies', where, 'No theme assigned.');
     }
-    if (!c.logoColor) add('Companies', where, `Color logo missing: content/logos/companies/${c.slug}-color.svg (name shown in type).`);
-    if (!c.logoWhite) add('Companies', where, `White logo missing: content/logos/companies/${c.slug}-white.svg.`);
+    if (!c.logoColor) add('Companies', where, `Color logo missing: content/logos/companies/${c.slug}-color.{svg,png,webp,jpg,jpeg} (name shown in type).`);
+    if (!c.logoWhite) add('Companies', where, `White logo missing: content/logos/companies/${c.slug}-white.{svg,png,webp,jpg,jpeg}.`);
     const focus = d.focusAreas.find((f) => f.slug === c.focus);
     const themeSlugs = new Set((focus?.themes ?? []).map((t) => t.slug));
     for (const t of c.themes) if (!themeSlugs.has(t)) add('Companies', where, `Unknown theme "${t}" for ${c.focus}.`);

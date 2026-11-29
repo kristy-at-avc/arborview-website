@@ -51,6 +51,10 @@ If you break one of these, the build log says which file and which line.
 
 Until a logo arrives, the tile shows the company name in type. Until a photo arrives, there's no hover photo, but the tile still links to the company's website. Leave out `sdgs:` until the goal numbers are confirmed.
 
+Company logos can also use `.png`, `.webp`, `.jpg`, or `.jpeg`, with the same `-color` / `-white` filename suffix. SVG is preferred when an authentic vector original exists; keep raster artwork in its original format instead of wrapping it in an SVG. The loader prefers SVG when more than one format is present. Sources, dimensions, and research notes for the portfolio logos are in `content/logos/companies/sources.json`; unselected historical references are in `research/portfolio-logos/`.
+
+The portfolio presents logos in the website's green (`--color-primary`) using CSS masks. Optional `<slug>-mark` assets override the original artwork for this presentation; these remove secondary slogans or badges and preserve transparent lettering. `node scripts/prepare-portfolio-marks.mjs` regenerates the four simplified SVG masks. Envocore, Drexel and Kite Hill masks contain their original raster artwork with SVG clipping; they are not vector redraws. The supplied transparent Soli PNG is used directly. Originals remain available as `-color` assets.
+
 ## Mark a company exited
 
 In `content/companies.yaml`, change `status` to `exited` and add an `exit:` line. Acquirer and year are optional.

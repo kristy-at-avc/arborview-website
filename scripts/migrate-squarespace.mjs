@@ -226,7 +226,7 @@ const closest = (p) => {
   if (bio) return `/about#${OLD_BIOS[bio]}`;
   if (/^\/(abouthome|home)$/.test(s)) return '/';
   if (/^\/company$/.test(s)) return '/about';
-  if (/portfolio/.test(s)) return '/climate';
+  if (/portfolio/.test(s)) return '/#portfolio';
   if (/people|team|bio|partner|staff/.test(s)) return '/about#team';
   if (/impact|sdg|report/.test(s)) return '/about#impact';
   if (/contact/.test(s)) return '/#contact';

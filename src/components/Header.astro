@@ -2,15 +2,16 @@
 import Logo from './Logo.astro';
 import { loadFocusAreas } from '../lib/content.mjs';
 
-const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+// With build.format 'file' the home page builds as /index.html, so strip /index as well.
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const nav = [
   { href: '/', label: 'Home' },
-  ...loadFocusAreas().map((f) => ({ href: `/${f.slug}`, label: f.name })),
+  ...loadFocusAreas().filter((f) => f.published !== false).map((f) => ({ href: `/${f.slug}`, label: f.name })),
   { href: '/about', label: 'About' },
 ];
 const isCurrent = (href: string) => (href === '/' ? current === '/' : current === href || current.startsWith(href + '/'));
 ---
-<header class="site-header">
+<header class:list={["site-header", { "has-hero": current === "/" }]}>
   <div class="wrap bar">
     <a href="/" class="home-link" aria-label="Arborview Capital, home"><Logo size="header" /></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
@@ -22,7 +23,6 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
         {nav.map((n) => (
           <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
         ))}
-        <li class="nav-cta"><a class="btn" href="/#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -31,16 +31,33 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: var(--color-surface); border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-ink);
   }
+  .site-header.has-hero:not(.hero-passed) { color: var(--color-on-primary); }
+  .site-header:not(.has-hero) :global(.brand-mark), .site-header.hero-passed :global(.brand-mark) { color: var(--color-primary); }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: var(--space-5); }
   .home-link { display: inline-flex; align-items: center; text-decoration: none; padding: var(--space-2) 0; }
-  .nav ul { list-style: none; display: flex; align-items: center; gap: clamp(var(--space-3), 2.2vw, var(--space-5)); }
-  .nav a { white-space: nowrap; }
-  .nav a:not(.btn) { text-decoration: none; padding: var(--space-2) 0; border-bottom: 2px solid transparent; font-weight: var(--font-weight-medium); }
-  .nav a:not(.btn):hover { border-bottom-color: var(--color-line); }
-  .nav a[aria-current='page'] { border-bottom-color: var(--color-ink); }
-  .nav-cta { margin-left: var(--space-2); }
+  .nav ul { list-style: none; display: flex; align-items: center; gap: 4px; }
+  .nav a { display: inline-block; color: inherit; background: transparent; white-space: nowrap; font-size: 14px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .nav a:not(.btn) { text-decoration: none; padding: 5px 10px; border-radius: 6px; font-weight: var(--font-weight-regular); }
+  .nav a:not(.btn):hover { background: color-mix(in srgb, var(--color-highlight-green) 60%, white); color: var(--color-primary); }
+  .has-hero:not(.hero-passed) .nav a:not(.btn):hover { background: color-mix(in srgb, var(--color-highlight-green) 25%, var(--color-primary)); color: var(--color-on-primary); }
+  .nav a[aria-current='page'] { position: relative; }
+  .has-hero .home-link {
+    opacity: 1; transform: translateY(0); visibility: visible;
+    transition: opacity 280ms ease-out, transform 280ms ease-out, visibility 0s;
+  }
+  .has-hero:not(.hero-passed) .home-link {
+    opacity: 0; transform: translateY(8px); visibility: hidden; pointer-events: none;
+    transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 0s 200ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .has-hero .home-link, .has-hero:not(.hero-passed) .home-link { transition: none; transform: none; }
+  }
+  .nav a[aria-current='page']::after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 0; background: currentColor; top: 7px; right: 3px; }
+  /* Keyboard focus must stay visible on the dark green hero. */
+  .has-hero:not(.hero-passed) :focus-visible { outline-color: var(--color-on-primary); }
   .menu-btn { display: none; }
 
   @media (max-width: 767.98px) {
@@ -48,7 +65,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
     .menu-btn {
       display: inline-flex; align-items: center; gap: var(--space-2);
       min-height: 44px; padding: 0 var(--space-3);
-      background: var(--color-surface); border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm);
+      background: transparent; color: inherit; border: 1.5px solid currentColor; border-radius: var(--radius-sm);
       font-weight: var(--font-weight-medium); cursor: pointer;
     }
     .menu-icon { display: grid; gap: 4px; width: 18px; }
@@ -59,20 +76,32 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
 
     .nav {
       display: none; position: fixed; inset: var(--header-h) 0 0 0;
-      background: var(--color-surface); overflow-y: auto; padding: var(--space-5) var(--gutter);
-      border-top: 1px solid var(--color-line);
+      background: var(--color-primary); color: var(--color-on-primary); overflow-y: auto; padding: var(--space-5) var(--gutter);
+
     }
     .nav.open { display: block; }
-    .nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav.open :focus-visible { outline-color: var(--color-on-primary); }
+    .nav.open a:not(.btn):hover { background: color-mix(in srgb, var(--color-highlight-green) 25%, var(--color-primary)); color: var(--color-on-primary); }
+    .nav ul { flex-direction: column; align-items: stretch; gap: 4px; }
     .nav li { border-bottom: 1px solid var(--color-line); }
-    .nav a:not(.btn) { display: block; padding: var(--space-4) 0; font-size: var(--text-lg); border-bottom: 0; }
-    .nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
-    .nav-cta { margin: var(--space-5) 0 0; border-bottom: 0 !important; }
-    .nav-cta .btn { width: 100%; }
+    .nav a:not(.btn) { display: block; padding: var(--space-4); font-size: var(--text-lg); border-bottom: 0; }
+    .nav a[aria-current='page'] { position: relative; }
   }
 </style>
 
 <script>
+  const header = document.querySelector('.site-header.has-hero');
+  const hero = document.querySelector('.hero');
+  if (header && hero) {
+    // Switch to dark text as soon as the hero has scrolled out from under the header,
+    // so white menu text never sits over the white page.
+    const headerH = (header as HTMLElement).offsetHeight;
+    const observer = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('hero-passed', !entry.isIntersecting && entry.boundingClientRect.bottom <= headerH);
+    }, { rootMargin: `-${headerH}px 0px 0px 0px` });
+    observer.observe(hero);
+  }
+
   const btn = document.querySelector<HTMLButtonElement>('[data-menu-button]');
   const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
   if (btn && panel) {

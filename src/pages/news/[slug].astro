@@ -15,7 +15,7 @@ try { if (post.source_url) sourceHost = new URL(post.source_url).hostname.replac
 <Base title={post.title} description={post.summary} type="article">
   <article class="wrap post">
     <header class="post-head">
-      <p class="crumb small"><a href="/news">News</a></p>
+      <p class="crumb small"><a href="/about#news">News</a></p>
       <h1>{post.title}</h1>
       <p class="meta muted"><time datetime={post.date}>{date}</time>{post.author && <> · {post.author}</>}</p>
     </header>

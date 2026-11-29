@@ -1,70 +1,40 @@
 ---
-// A portfolio tile that is itself the link to the company's website.
-// Hover, keyboard focus or a first tap crossfades the company photo in (grayscale)
-// behind the logo, with a dark scrim and the white logo. Nothing moves or scales.
-import { Image } from 'astro:assets';
-import { photo, assetUrl } from '../lib/images';
-
+import { assetUrl } from '../lib/images';
 interface Props {
-  company: { name: string; website?: string; logoColor?: string | null; logoWhite?: string | null; photo?: string | null };
+  company: { name: string; website?: string; logoColor?: string | null; logoMark?: string | null; status?: string; exit?: {type?: string; acquirer?: string; year?: number} };
   sizes?: string;
 }
-const { company: c, sizes = '(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw' } = Astro.props;
-const img = photo(c.photo);
-const colorUrl = assetUrl(c.logoColor);
-const whiteUrl = assetUrl(c.logoWhite);
-const hasReveal = Boolean(img);
+const { company: c } = Astro.props;
+const markUrl = assetUrl(c.logoMark ?? c.logoColor);
+const exitLabel = c.status === 'exited' ? (c.exit?.type === 'ipo' ? 'IPO' : 'Acquired') : '';
 const Tag = c.website ? 'a' : 'div';
 const linkProps = c.website ? { href: c.website, target: '_blank', rel: 'noopener' } : {};
 ---
-<Tag class:list={['tile', { 'has-photo': hasReveal }]} data-reveal={hasReveal ? '' : undefined} {...linkProps}>
-  {img && (
-    <span class="photo" aria-hidden="true">
-      <Image src={img} alt="" widths={[400, 800, 1200]} sizes={sizes} loading="lazy" decoding="async" />
-    </span>
-  )}
-  {img && <span class="scrim" aria-hidden="true"></span>}
+<Tag class="tile outline-tile" {...linkProps}>
   <span class="mark" aria-hidden="true">
-    {colorUrl ? <img class="logo-color" src={colorUrl} alt="" loading="lazy" /> : <span class="name-type">{c.name}</span>}
-    {colorUrl && whiteUrl && <img class="logo-white" src={whiteUrl} alt="" loading="lazy" />}
+    {markUrl ? <span class="logo-art" style={{ '--logo-art': `url("${markUrl}")` }} /> : (
+      <>
+        <svg class="logo-placeholder" viewBox="0 0 40 40" width="40" height="40" fill="none">
+          <circle cx="16" cy="20" r="11" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="25" cy="20" r="11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        <span class="name-type">{c.name}</span>
+      </>
+    )}
   </span>
+  {exitLabel && <span class="exit-info"><span class="tag tag-exit">{exitLabel}</span></span>}
   <span class="sr-only">{c.name}{c.website ? ' (opens in a new tab)' : ''}</span>
 </Tag>
 
 <style>
-  .tile {
-    position: relative; display: grid; place-items: center; overflow: hidden;
-    aspect-ratio: 5 / 4; border-radius: var(--radius-md);
-    background: var(--color-surface-alt); color: var(--color-ink); text-decoration: none;
-    isolation: isolate;
-  }
-  a.tile { cursor: pointer; }
-  a.tile:not(.has-photo) { box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 250ms ease-out; }
-  @media (hover: hover) { a.tile:not(.has-photo):hover { box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); } }
-
-  .photo, .scrim { position: absolute; inset: 0; opacity: 0; transition: opacity 250ms ease-out; z-index: -1; }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-  .scrim { background: var(--color-scrim); }
-
-  .mark { position: relative; display: grid; place-items: center; width: 62%; height: 46%; }
-  .mark img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; transition: opacity 250ms ease-out; }
-  .logo-white { opacity: 0; }
-  .name-type {
-    grid-area: 1 / 1; text-align: center; font-family: var(--font-display);
-    font-weight: var(--font-weight-bold); font-size: clamp(1rem, 0.85rem + 0.6vw, 1.3rem); line-height: 1.2;
-    transition: color 250ms ease-out;
-  }
-
-  /* Revealed state: hover (mouse), keyboard focus, or first tap (.is-revealed). */
-  .has-photo.is-revealed .photo, .has-photo.is-revealed .scrim,
-  .has-photo:focus-visible .photo, .has-photo:focus-visible .scrim { opacity: 1; }
-  .has-photo.is-revealed .name-type, .has-photo:focus-visible .name-type { color: #fff; }
-  .has-photo.is-revealed .logo-white, .has-photo:focus-visible .logo-white { opacity: 1; }
-  .has-photo.is-revealed .logo-color:not(:only-child), .has-photo:focus-visible .logo-color:not(:only-child) { opacity: 0; }
-  @media (hover: hover) {
-    .has-photo:hover .photo, .has-photo:hover .scrim { opacity: 1; }
-    .has-photo:hover .name-type { color: #fff; }
-    .has-photo:hover .logo-white { opacity: 1; }
-    .has-photo:hover .logo-color:not(:only-child) { opacity: 0; }
-  }
+  .tile { position: relative; padding: 24px 12px; display: grid; place-items: center; min-width: 0; min-height: 224px; color: var(--color-primary); border-color: var(--color-primary); text-decoration: none; }
+  .exit-info { position: absolute; top: 8px; right: 8px; display: flex; }
+  .tag-exit { background: color-mix(in srgb, var(--color-primary) 12%, white); color: var(--color-primary); border: 0; }
+  @media (max-width: 639px) { .tile { min-height: 208px; } }
+  /* Shared width target; the height cap balances dense stacked and round marks.
+     Symmetric tile padding centers artwork independently of acquisition labels. */
+  .mark { display: grid; justify-items: center; align-content: center; gap: 10px; width: min(160px, 76%); text-align: center; }
+  .logo-art { display: block; width: 100%; height: 80px; background: var(--color-primary); mask-image: var(--logo-art); mask-mode: alpha; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+  .logo-placeholder { color: inherit; }
+  .name-type { font-weight: 400; font-size: 0.875rem; line-height: 1.3; text-wrap: balance; }
 </style>

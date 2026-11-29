@@ -1,23 +1,24 @@
 ---
-// The Arborview logo from brand/logo.svg; a text wordmark until the SVG arrives.
-import { brandSvg } from '../lib/images';
 interface Props { size?: 'header' | 'hero'; }
 const { size = 'header' } = Astro.props;
-const svg = brandSvg('brand/logo.svg');
 ---
-{svg ? (
-  <span class:list={['logo', `logo-${size}`]} role="img" aria-label="Arborview Capital" set:html={svg} />
+{size === 'header' ? (
+  <svg class="brand-mark" viewBox="0 0 127 127" width="36" height="36" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="header-white-mark" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.3 0 0 0 1.3" result="mark-alpha" />
+        <feFlood flood-color="currentColor" />
+        <feComposite in2="mark-alpha" operator="in" />
+      </filter>
+    </defs>
+    <image href="/brand/arborview-lockup.png" width="493" height="127" filter="url(#header-white-mark)" />
+  </svg>
 ) : (
-  <span class:list={['logo', 'wordmark', `logo-${size}`]}>Arborview Capital</span>
+  <span class="wordmark">Arborview Capital</span>
 )}
 
 <style>
-  .logo { display: inline-block; color: var(--color-ink); }
-  .logo :global(svg) { width: 100%; height: auto; }
-  .logo-header { width: 168px; }
-  .logo-hero { width: min(520px, 80vw); }
-  .wordmark { width: auto; font-family: var(--font-display); font-weight: var(--font-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
-  .wordmark.logo-header { font-size: 1rem; }
-  /* Scales with the screen so the one-line wordmark fits down to 320px wide in any fallback font. */
-  .wordmark.logo-hero { font-size: clamp(1.25rem, 7.2vw, 3.5rem); line-height: 1.1; }
+  /* Display only the square mark from the supplied lockup, preserving its pixels. */
+  .brand-mark { width: 36px; height: 36px; object-fit: cover; object-position: left; }
+  .wordmark { display: block; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; }
 </style>

@@ -1,16 +1,15 @@
 ---
-// About > Network: logos that link to each organization. Hover, focus or a
-// first tap reveals the one-sentence involvement below the logo.
+// Original network logos with visible descriptions and direct links.
 import { assetUrl } from '../lib/images';
 interface Props { network: any[]; }
 const { network } = Astro.props;
 ---
-<ul class="network">
+<ul class="network outline-grid">
   {network.map((n) => {
     const logo = assetUrl(n.logo);
     return (
       <li>
-        <a class="org" href={n.url} target="_blank" rel="noopener" data-reveal aria-describedby={`net-${n.slug}`}>
+        <a class="org outline-tile" href={n.url} target="_blank" rel="noopener" aria-describedby={`net-${n.slug}`}>
           <span class="logo-box">
             {logo ? <img src={logo} alt="" loading="lazy" /> : <span class="org-name" aria-hidden="true">{n.name}</span>}
           </span>
@@ -23,16 +22,18 @@ const { network } = Astro.props;
 </ul>
 
 <style>
-  .network { list-style: none; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-  .org { display: grid; gap: var(--space-3); text-decoration: none; color: inherit; }
-  .logo-box { display: grid; place-items: center; aspect-ratio: 2 / 1; padding: var(--space-5); background: var(--color-surface-alt); border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 200ms ease-out; }
-  .logo-box img { max-height: 64px; width: auto; object-fit: contain; }
-  .org-name { font-weight: var(--font-weight-bold); text-align: center; }
-  .involvement { font-size: var(--text-sm); color: var(--color-ink-muted); opacity: 0; transition: opacity 200ms ease-out; min-height: 3em; }
-  .org:focus-visible .involvement, .org.is-revealed .involvement { opacity: 1; }
-  .org:focus-visible .logo-box, .org.is-revealed .logo-box { box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
-  @media (hover: hover) {
-    .org:hover .involvement { opacity: 1; }
-    .org:hover .logo-box { box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
+  .network { grid-template-columns: 1fr; }
+  .org { display: flex; flex-direction: column; gap: 24px; padding: 28px; text-decoration: none; color: inherit; border-color: var(--color-outline-green); border-radius: 0; }
+  .org:hover, .org:focus-visible { background: var(--color-surface-alt); }
+  .logo-box { display: grid; place-items: center; height: 144px; }
+  .logo-box img { width: 100%; max-width: 200px; max-height: 112px; object-fit: contain; }
+  .org-name { font-weight: 500; text-align: center; }
+  .involvement { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-muted); text-wrap: pretty; }
+  li:first-child .org { border-radius: 12px 12px 0 0; }
+  li:last-child .org { border-radius: 0 0 12px 12px; }
+  @media (min-width: 768px) {
+    li:first-child .org { border-radius: 12px 0 0 12px; }
+    li:last-child .org { border-radius: 0 12px 12px 0; }
   }
+  @media (min-width: 768px) { .network { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
