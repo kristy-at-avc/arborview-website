@@ -5,5 +5,6 @@ export default defineConfig({
   site: 'https://arborviewcapital.com',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  // /news redirects to /about#news, so it stays out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !/\/news\/?$/.test(page) })],
 });

@@ -2,7 +2,8 @@
 import Logo from './Logo.astro';
 import { loadFocusAreas } from '../lib/content.mjs';
 
-const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+// With build.format 'file' the home page builds as /index.html, so strip /index as well.
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const nav = [
   { href: '/', label: 'Home' },
   ...loadFocusAreas().filter((f) => f.published !== false).map((f) => ({ href: `/${f.slug}`, label: f.name })),
@@ -55,6 +56,8 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
     .has-hero .home-link, .has-hero:not(.hero-passed) .home-link { transition: none; transform: none; }
   }
   .nav a[aria-current='page']::after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 0; background: currentColor; top: 7px; right: 3px; }
+  /* Keyboard focus must stay visible on the dark green hero. */
+  .has-hero:not(.hero-passed) :focus-visible { outline-color: var(--color-on-primary); }
   .menu-btn { display: none; }
 
   @media (max-width: 767.98px) {
@@ -77,6 +80,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
 
     }
     .nav.open { display: block; }
+    .nav.open :focus-visible { outline-color: var(--color-on-primary); }
     .nav.open a:not(.btn):hover { background: color-mix(in srgb, var(--color-highlight-green) 25%, var(--color-primary)); color: var(--color-on-primary); }
     .nav ul { flex-direction: column; align-items: stretch; gap: 4px; }
     .nav li { border-bottom: 1px solid var(--color-line); }
@@ -89,9 +93,12 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
   const header = document.querySelector('.site-header.has-hero');
   const hero = document.querySelector('.hero');
   if (header && hero) {
+    // Switch to dark text as soon as the hero has scrolled out from under the header,
+    // so white menu text never sits over the white page.
+    const headerH = (header as HTMLElement).offsetHeight;
     const observer = new IntersectionObserver(([entry]) => {
-      header.classList.toggle('hero-passed', !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-    });
+      header.classList.toggle('hero-passed', !entry.isIntersecting && entry.boundingClientRect.bottom <= headerH);
+    }, { rootMargin: `-${headerH}px 0px 0px 0px` });
     observer.observe(hero);
   }
 

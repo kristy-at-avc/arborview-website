@@ -14,19 +14,19 @@
 - from: /ballentine-biography
   to: /about#roger-ballentine
 - from: /portfolio-old
-  to: /climate
+  to: /#portfolio
 - from: /people-archive
   to: /about#team
 - from: /impact-copy
   to: /about#impact
 - from: /portfolio-2
-  to: /climate
+  to: /#portfolio
 - from: /impact-old
   to: /about#impact
 - from: /maggie-varona-biography
   to: /about#team
 - from: /portfolio2
-  to: /climate
+  to: /#portfolio
 - from: /working-copy
   to: /
 - from: /people2
@@ -34,7 +34,7 @@
 - from: /joe-delguercio-biography
   to: /about#joe-del-guercio
 - from: /portfolio-old2
-  to: /climate
+  to: /#portfolio
 - from: /farley-biography
   to: /about#carolyn-farley
 - from: /careers
@@ -46,9 +46,9 @@
 - from: /sandbox-impact
   to: /about#impact
 - from: /sandbox-portfolio-old
-  to: /climate
+  to: /#portfolio
 - from: /approach-and-portfolio-1
-  to: /climate
+  to: /#portfolio
 - from: /impact-pt-1
   to: /about#impact
 - from: /impact-pt-2
@@ -58,7 +58,7 @@
 - from: /impact-videos
   to: /about#impact
 - from: /portfolio-sept
-  to: /climate
+  to: /#portfolio
 - from: /impact
   to: /about#impact
 - from: /bio-maggie
@@ -68,9 +68,9 @@
 - from: /bio-joe-d
   to: /about#team
 - from: /approach-and-portfolio
-  to: /climate
+  to: /#portfolio
 - from: /portfolio-retired
-  to: /climate
+  to: /#portfolio
 - from: /founder-quotes
   to: /
 - from: /contact-1
@@ -92,21 +92,21 @@
 - from: /https/static1squarespacecom/static/56786e401c121003acaa029a/t/605b576e3dfe27312d6ed4d5/1616598932707/arborview2020impactreport
   to: /about#impact
 - from: /approach-and-portfolio-2-1
-  to: /climate
+  to: /#portfolio
 - from: /portfoliomarch2022
-  to: /climate
+  to: /#portfolio
 - from: /approach-and-portfolio-2
-  to: /climate
+  to: /#portfolio
 - from: /bio-emma-park
   to: /about#team
 - from: /portfolio-10
-  to: /climate
+  to: /#portfolio
 - from: /bio-ann
   to: /about#team
 - from: /portfolio-archivedjune2023
-  to: /climate
+  to: /#portfolio
 - from: /portfolio
-  to: /climate
+  to: /#portfolio
 - from: /s/Arborview-2017-Impact-Report.pdf
   to: /reports/2017-impact-report.pdf
 - from: /s/2018-Arborview-Impact-Report.pdf

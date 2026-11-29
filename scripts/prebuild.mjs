@@ -66,7 +66,7 @@ for (const [from, slug] of Object.entries(bioMap)) add(from, teamSlugs.has(slug)
 add('/bio-ann', '/about#team');
 
 const climate = d.focusAreas.find((f) => f.order === 1) ?? d.focusAreas[0];
-add('/portfolio', `/${climate.slug}`);
+add('/portfolio', '/#portfolio'); // the portfolio grid lives on Home
 add('/people', '/about#team');
 add('/impact', '/about#impact');
 add('/contact', '/about#contact');
